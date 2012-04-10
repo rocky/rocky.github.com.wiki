@@ -15,7 +15,7 @@ The name "Large-scale Software Development" may sound ominous. Don't let it put 
 
 Feel free to stop me along the way to offer differing views, tools or
 thoughts. I wasn't planning on discussing much of the internals or
-even user-interface of large program I am using as an example. But at
+even user-interface of the large program I am using as an example. But at
 the end I'm happy to delve more in into that for those interested.
 
 Five or so years back, I was exposed to this framework called "Ruby on
@@ -48,7 +48,7 @@ Here are the things that are important to me.
 1. I need to be able to break this program into small chunks or
 modules. 
   * _Implication_: there may be many files.
-1. I need to be able to run and debug each check in isolation.
+1. I need to be able to run and debug each module in isolation.
   * _Implication_: each module needs to have enough information to
 pull in whatever other modules it needs
 1. I want to reduce the development loop. _Implications:_
@@ -57,13 +57,13 @@ pull in whatever other modules it needs
 am 
 interested in. 
   * I may have an "installed" version and a "development" version and
-I want to be able to run out of the "development" code with little
+I want to be able to run the "development" code with little
 overhead. 
 1. I need to be able to test each module in isolation. Test modules
-are still modules, so see 0..3 above. _Implications:_
+are still modules, so see 2..4 above. _Implications:_
   * Because there are many files there are many tests
-  * Tests need to be able to be run interactively and also as a suite
-in batch 
+  * Tests need to be able to be run interactively
+1. I need to be able to run all the tests in batch.
 
 - - - -
 
@@ -72,24 +72,20 @@ in batch
 ###Internal versus External###
 
 A (large) Emacs Lisp program uses modules from many places. Some
-modules reside from inside the project and some reside from
-outside. Furthermore there is a certain fluidity here in that one may
-start with a module residing inside the project and then later decide
-to make it an independent project.
+modules reside inside the project and some reside outside. Furthermore there is a certain fluidity here: one may start with a module residing inside the project and then later decide to make it an independent project.
 
-Example: in the debugger front-end project, the linking method we
-describe or the testing method might be an internal module. 
+Example: in the debugger front-end project, the linking or testing method might be an internal module. 
 
 It so happens that something similar was recognized a long time ago in
-C where I think they got it right. Consider the difference between 
+C, where I think they got it right. Consider the difference between:
 
     #include "stdio.h" 
 
-which can also be written as 
+which can also be written as:
 
     #include "./stdio.h" 
 
-or perhaps 
+or perhaps:
 
     #include "/tmp/stdio.h"
 
@@ -104,14 +100,8 @@ which could legally be written as
 but in practice is never written that way; it would be frowned on if
 it were. 
 
-The first #include instructs a compiler in the filesystem (relative to
-where you are now if the path isn't absolute) while the second says to
-consider an "include" path. Semantically the first is used for
-referring within a project while the latter is when referring to
-headers outside the project. What's true for headers in C, is also
-true for modules in Ruby greater than 1.9 and greater. There is
-something called `require` and `require_relative` which works like the
-two kinds of `#includes` above. 
+The first #include instructs a compiler to look in the filesystem relative to where you are now (if the path isn't absolute) while the second says to consider an "include" path. Semantically, the first is used for referring within a project while the latter generally refers to headers outside the project. What's true for headers in C, is also
+true for modules in Ruby 1.9 and greater. There is something called `require` and `require_relative` which works like the two kinds of `#includes` above. 
 
 ###Load path is evil###
 
@@ -123,24 +113,21 @@ Emacs and look at `load-path`. Here's mine:
       ("/home/rocky/.emacs.d/elpa/epresent-0.1/" "/home/rocky/.emacs.d/elpa/haml-mode-3.0.14/" "/home/rocky/.emacs.d/elpa/rvm-1.1/" "/home/rocky/.emacs.d/elpa/test-case-mode-0.1/" "/home/rocky/.emacs.d/elpa/fringe-helper-0.1.1/" "/home/rocky/.emacs.d/elpa/yaml-mode-0.0.5/" "/usr/share/emacs/site-lisp/ruby1.8-elisp" "/usr/share/emacs/site-lisp/tuareg" "/home/rocky/elisp" "/usr/share/emacs-snapshot/site-lisp/remake" "/usr/share/emacs/site-lisp/mgp/" "/usr/share/emacs/23.1.50/site-lisp/auctex" "/usr/share/emacs-snapshot/site-lisp/anthy" "/usr/share/emacs-snapshot/site-lisp/mailcrypt" "/usr/share/emacs/site-lisp/autoconf" "/usr/share/emacs-snapshot/site-lisp/auctex" "/usr/share/emacs/site-lisp/auctex" "/usr/share/emacs/site-lisp/mailcrypt" "/usr/share/emacs-snapshot/site-lisp/ocaml-mode" "/etc/emacs-snapshot" "/etc/emacs" "/usr/local/share/emacs/23.1.50/site-lisp" "/usr/local/share/emacs/site-lisp" "/usr/local/share/emacs/site-lisp/dbgr" "/usr/local/share/emacs/site-lisp/dbgr/common" "/usr/local/share/emacs/site-lisp/dbgr/debugger" "/usr/local/share/emacs/site-lisp/dbgr/lang" "/usr/local/share/emacs/site-lisp/dbgr/common/buffer" "/usr/local/share/emacs/site-lisp/dbgr/common/init" "/usr/local/share/emacs/site-lisp/dbgr/debugger/bashdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/gdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/kshdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/perldb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/pydbgr" "/usr/local/share/emacs/site-lisp/dbgr/debugger/rdebug" "/usr/local/share/emacs/site-lisp/dbgr/debugger/remake" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan.pl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan8" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanpl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanx" "/usr/local/share/emacs/site-lisp/dbgr/debugger/zshdb" "/usr/share/emacs/23.1.50/site-lisp" "/usr/share/emacs/23.1.50/site-lisp/anthy" "/usr/share/emacs/23.1.50/site-lisp/cmake-data" "/usr/share/emacs/23.1.50/site-lisp/global" "/usr/share/emacs/23.1.50/site-lisp/mailcrypt" "/usr/share/emacs/23.1.50/site-lisp/ocaml-mode" "/usr/share/emacs/23.1.50/site-lisp/remake" "/usr/share/emacs/site-lisp" "/usr/share/emacs/23.1.50/lisp" "/usr/share/emacs/23.1.50/lisp/url" "/usr/share/emacs/23.1.50/lisp/textmodes" "/usr/share/emacs/23.1.50/lisp/progmodes" "/usr/share/emacs/23.1.50/lisp/play" "/usr/share/emacs/23.1.50/lisp/org" "/usr/share/emacs/23.1.50/lisp/nxml" "/usr/share/emacs/23.1.50/lisp/net" "/usr/share/emacs/23.1.50/lisp/mh-e" "/usr/share/emacs/23.1.50/lisp/mail" "/usr/share/emacs/23.1.50/lisp/language" "/usr/share/emacs/23.1.50/lisp/international" "/usr/share/emacs/23.1.50/lisp/gnus" "/usr/share/emacs/23.1.50/lisp/eshell" "/usr/share/emacs/23.1.50/lisp/erc" "/usr/share/emacs/23.1.50/lisp/emulation" "/usr/share/emacs/23.1.50/lisp/emacs-lisp" "/usr/share/emacs/23.1.50/lisp/calendar" "/usr/share/emacs/23.1.50/lisp/calc" "/usr/share/emacs/23.1.50/lisp/obsolete" "/usr/share/emacs/23.1.50/leim")
 
 This is an incompressible jumble of stuff most of it I don't have a
-clue about; if someone pressed me as to whether it represented what I
+clue about; if someone pressed me as to whether it is what I
 want, I'd have to give an opinion based on empiric use. 
 
 Given the complexity of `load-path`, it is fragile and insecure. I have to hope that name spaces are distinct. _[See `match-possible-signs` inside `calc-arith.el`]_ An Emacs exploit might be to inject a directory into `load-path`; if put far enough down in the string you might not even see it printed when you eval `load-path`. The default setting in Emacs stops showing you a string after so many characters. 
 
 But also judge this in light of my requirement that I want to be able
 to run a development version while there may be an installed version
-around. `load-path` is consulted in `load`, `load-library` and `require`. However load can be given a specific file name and that's what I want. 
+around. `load-path` may be consulted in `load`, `load-library` and `require` when an explicit file name is not used. However `load` can be given a specific file prefix and that's what I want. 
 
 ###Emacs-load-relative###
 
 I wrote
 [emacs-load-relative](http://github.com/rocky/emacs-load-relative) to
 allow me to do the kind of robust internal
-linking I want. It uses Emacs primitive `load` which takes a file
-name instead of `load-library` which searches for a file using
-`load-path`. Let me give a
-few examples from the Emacs debugger front-end project,
+linking I want. It uses Emacs primitive `load` where I alway supply a file name rather than let it search for a file using `load-path`. Let me give an example from the Emacs debugger front-end project,
 [emacs-dbgr](http://github.com/rocky/emacs-dbgr).
 
 In its simplest form one can write: 
@@ -150,7 +137,9 @@ In its simplest form one can write:
 
 which simply issues a `load` of `my-module` which is assumed to be
 located inside the same directory as the file that this command comes
-from. If you evaluate this inside an Emacs buffer, the file is the one
+from. Underneath the function `__FILE__` is used. This name corresponds to the same use it has in C, Perl, and Ruby.
+
+If you evaluate this inside an Emacs buffer, the file is the one
 that is associated with the buffer. You can also pass an optional
 symbol:
 
@@ -173,29 +162,28 @@ Inside `dbgr/debugger/trepan.pl/init.el`
 			    "dbgr-")
 ```
 
-Note here that locations span different directories. So for example I
-should find `dbgr/common/regexp.el` or the compiled version which ends
-in `elc`. 
+Note here that I give a list of relative file prefixes. (You can add or leave off the trailing `.el` or `.elc` if this is not important.
+So for example, I should find `dbgr/common/regexp.el` or the compiled version which ends in `.elc`. 
 
 ##Testing##
 
 There are current schools of programming that suggest one writes tests
-or behaviors before one writes code. These schools are abbreviated TDD
-(Test-Driven Development) and BDD (Behavior-Driven Development). 
+or behaviors before one writes code. These schools are abbreviated [TDD](http://en.wikipedia.org/wiki/Test-driven_development)
+(Test-Driven Development) and [[BDD](http://en.wikipedia.org/wiki/Behavior_Driven_Development) (Behavior-Driven Development). 
 
 I don't strictly follow this, but I do believe testing is very
 important. A number of basic test frameworks around are modeled off of
 one
 for Java called Junit. 
 
-I looked around for test frameworks for Emacs.
-http://www.emacswiki.org/emacs/UnitTesting has a list of them.
+I looked around for test frameworks for GNU Emacs.
+The [GNU Emacs UnitTesting wiki](http://www.emacswiki.org/emacs/UnitTesting) has a list of them.
 
 The first one I used is called
 [elk-test](http://www.emacswiki.org/emacs/ErtTestLibrary). Then I found
 necromancy's test-unit which he apparently doesn't work on, and
 pointed me to [elr ](http://www.emacswiki.org/emacs/ErtTestLibrary)
-which is now developed as part of Emacs. 
+which is now developed as part of GNU Emacs. 
 
 Coming back to the requirements again, I need to be able to test each
 module either interactively or in batch. At the time I started working
@@ -222,10 +210,7 @@ dictum](http://regex.info/blog/2006-09-15/247):
 regular expressions.”   Now they have two problems. 
 
 In my situation, it is hard for me to imagine using anything *but*
-some sort of regular expressions. And the unit tests using regular
-expressions manageable. I'll use the test program which tests `gdb`
-regular expressions. (I use `gdb` since that is probably the most
-familiar debugger of any that I support.)
+some sort of regular expressions. And the unit tests make using regular expressions manageable. I'll use the test program which tests `gdb` regular expressions. (I use `gdb` since that is probably the most familiar debugger of any that I support.)
 
 At the top of the file I have this: 
 
@@ -236,14 +221,13 @@ At the top of the file I have this:
 ```
 
 The first line with `require` pulls down my test code. Notice that the
-second line uses a "load-file". And also notice I specify the source
-code file rather than give Emacs a choice as to whether to use the
+second line uses a `load-file` rather than some sort of `require`. And also notice I specify the source code file rather than give Emacs a choice as to whether to use the
 compiled version or not. Here, I *always* want to use the source code. 
 
 I could use `load-relative` that I mentioned previously. Instead I am
 using the Emacs primitive which has a restriction that the test has to
 be run from the *test* directory. For testing, that's an okay
-limitation. For general development generally I want to do better.
+limitation. For general development the pattern of use is a little different. 
 
 Next comes: 
 
@@ -253,13 +237,27 @@ Next comes:
 
 which clears any prior testing. Next I have some initialization and
 each tests are put in a *context* block which here is tagged
-"regexp-gdb". 
+"regexp-gdb".
+
+Individual tests are run using `assert-equal`, `assert-t` or `assert-nil`: 
+
+```lisp
+   (assert-t (numberp (loc-match text)))
+```
+
+and wrapped in a `specify`:
+
+```lisp
+ (specify "basic location"
+   (assert-t (numberp (loc-match text))))
+```
 
 Finally at the end of the file I run the tests with:
 
 ```lisp
    (test-unit "regexp-gdb")
 ```
+which when evaluated runs the tests.
 
 Ok. So as I said I can run this inside the Emacs with `M-x
 eval-current-buffer`.  And when I run this I get:
@@ -275,8 +273,7 @@ I remove the "g" in "beg" in the `../dbgr/debugger/gdb/init.el` and
 let's run again. I get: 
 
     Running specs tagged "regexp-gdb": F 1 problem in 1 specification
-    using 1 assertions. (0 seconds) Context: traceback location
-matching    
+    using 1 assertions. (0 seconds) Context: traceback location matching 
     Specification: basic location
 
 So I am told that the problem lies in "basic location". So now what I
@@ -293,7 +290,7 @@ to debug into *loc-match()* I can do that. I'll have to copy
 To run all the tests I have them strung together in a GNU Makefile. I
 wrote version of GNU Make that adds a `--tasks` option which shows you
 what the "interesting" targets are. (If you are familiar with Ruby's
-"rake", it has a similar flag). Let me run that to find the target. 
+_rake_, it has a similar flag). Let me run that to find the target. 
 
     M-x `compile`
     remake --tasks 
