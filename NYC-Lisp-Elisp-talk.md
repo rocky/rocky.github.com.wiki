@@ -15,8 +15,7 @@ The name "Large-scale Software Development" may sound ominous. Don't let it put 
 
 Feel free to stop me along the way to offer differing views, tools or
 thoughts. I wasn't planning on discussing much of the internals or
-even user-interface of the large program I am using as an example. But at
-the end I'm happy to delve more in into that for those interested.
+even the user-interface of the large program I am using as an example. But at the end I'm happy to delve more in into that for those interested.
 
 Five or so years back, I was exposed to this framework called "Ruby on
 Rails". A framework is a little bit like a religion: it makes some
@@ -101,7 +100,7 @@ but in practice is never written that way; it would be frowned on if
 it were. 
 
 The first #include instructs a compiler to look in the filesystem relative to where you are now (if the path isn't absolute) while the second says to consider an "include" path. Semantically, the first is used for referring within a project while the latter generally refers to headers outside the project. What's true for headers in C, is also
-true for modules in Ruby 1.9 and greater. There is something called `require` and `require_relative` which works like the two kinds of `#includes` above. 
+true for modules in Ruby 1.9 and greater. There is something called `require` and `require_relative` which works like the two kinds of `#includes` above. In Perl there is the a CPAN module called _rlib_.
 
 ###Load path is evil###
 
@@ -110,13 +109,13 @@ called, well, load-path. (Ruby does borrow from Lisp.) But I think
 `load_path` is evil. Perhaps a necessary evil, but still evil. Go into
 Emacs and look at `load-path`. Here's mine: 
 
-      ("/home/rocky/.emacs.d/elpa/epresent-0.1/" "/home/rocky/.emacs.d/elpa/haml-mode-3.0.14/" "/home/rocky/.emacs.d/elpa/rvm-1.1/" "/home/rocky/.emacs.d/elpa/test-case-mode-0.1/" "/home/rocky/.emacs.d/elpa/fringe-helper-0.1.1/" "/home/rocky/.emacs.d/elpa/yaml-mode-0.0.5/" "/usr/share/emacs/site-lisp/ruby1.8-elisp" "/usr/share/emacs/site-lisp/tuareg" "/home/rocky/elisp" "/usr/share/emacs-snapshot/site-lisp/remake" "/usr/share/emacs/site-lisp/mgp/" "/usr/share/emacs/23.1.50/site-lisp/auctex" "/usr/share/emacs-snapshot/site-lisp/anthy" "/usr/share/emacs-snapshot/site-lisp/mailcrypt" "/usr/share/emacs/site-lisp/autoconf" "/usr/share/emacs-snapshot/site-lisp/auctex" "/usr/share/emacs/site-lisp/auctex" "/usr/share/emacs/site-lisp/mailcrypt" "/usr/share/emacs-snapshot/site-lisp/ocaml-mode" "/etc/emacs-snapshot" "/etc/emacs" "/usr/local/share/emacs/23.1.50/site-lisp" "/usr/local/share/emacs/site-lisp" "/usr/local/share/emacs/site-lisp/dbgr" "/usr/local/share/emacs/site-lisp/dbgr/common" "/usr/local/share/emacs/site-lisp/dbgr/debugger" "/usr/local/share/emacs/site-lisp/dbgr/lang" "/usr/local/share/emacs/site-lisp/dbgr/common/buffer" "/usr/local/share/emacs/site-lisp/dbgr/common/init" "/usr/local/share/emacs/site-lisp/dbgr/debugger/bashdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/gdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/kshdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/perldb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/pydbgr" "/usr/local/share/emacs/site-lisp/dbgr/debugger/rdebug" "/usr/local/share/emacs/site-lisp/dbgr/debugger/remake" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan.pl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan8" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanpl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanx" "/usr/local/share/emacs/site-lisp/dbgr/debugger/zshdb" "/usr/share/emacs/23.1.50/site-lisp" "/usr/share/emacs/23.1.50/site-lisp/anthy" "/usr/share/emacs/23.1.50/site-lisp/cmake-data" "/usr/share/emacs/23.1.50/site-lisp/global" "/usr/share/emacs/23.1.50/site-lisp/mailcrypt" "/usr/share/emacs/23.1.50/site-lisp/ocaml-mode" "/usr/share/emacs/23.1.50/site-lisp/remake" "/usr/share/emacs/site-lisp" "/usr/share/emacs/23.1.50/lisp" "/usr/share/emacs/23.1.50/lisp/url" "/usr/share/emacs/23.1.50/lisp/textmodes" "/usr/share/emacs/23.1.50/lisp/progmodes" "/usr/share/emacs/23.1.50/lisp/play" "/usr/share/emacs/23.1.50/lisp/org" "/usr/share/emacs/23.1.50/lisp/nxml" "/usr/share/emacs/23.1.50/lisp/net" "/usr/share/emacs/23.1.50/lisp/mh-e" "/usr/share/emacs/23.1.50/lisp/mail" "/usr/share/emacs/23.1.50/lisp/language" "/usr/share/emacs/23.1.50/lisp/international" "/usr/share/emacs/23.1.50/lisp/gnus" "/usr/share/emacs/23.1.50/lisp/eshell" "/usr/share/emacs/23.1.50/lisp/erc" "/usr/share/emacs/23.1.50/lisp/emulation" "/usr/share/emacs/23.1.50/lisp/emacs-lisp" "/usr/share/emacs/23.1.50/lisp/calendar" "/usr/share/emacs/23.1.50/lisp/calc" "/usr/share/emacs/23.1.50/lisp/obsolete" "/usr/share/emacs/23.1.50/leim")
+      ("/home/rocky/.emacs.d/elpa/epresent-0.1/" "/home/rocky/.emacs.d/elpa/haml-mode-3.0.14/" "/home/rocky/.emacs.d/elpa/rvm-1.1/" "/home/rocky/.emacs.d/elpa/test-case-mode-0.1/" "/home/rocky/.emacs.d/elpa/fringe-helper-0.1.1/" "/home/rocky/.emacs.d/elpa/yaml-mode-0.0.5/" "/usr/share/emacs/site-lisp/ruby1.8-elisp" "/usr/share/emacs/site-lisp/tuareg" "/home/rocky/elisp" "/usr/share/emacs-snapshot/site-lisp/remake" "/usr/share/emacs/site-lisp/mgp/" "/usr/share/emacs/23.1.50/site-lisp/auctex" "/usr/share/emacs-snapshot/site-lisp/anthy" "/usr/share/emacs-snapshot/site-lisp/mailcrypt" "/usr/share/emacs/site-lisp/autoconf" "/usr/share/emacs-snapshot/site-lisp/auctex" "/usr/share/emacs/site-lisp/auctex" "/usr/share/emacs/site-lisp/mailcrypt" "/usr/share/emacs-snapshot/site-lisp/ocaml-mode" "/etc/emacs-snapshot" "/etc/emacs" "/usr/local/share/emacs/23.1.50/site-lisp" "/usr/local/share/emacs/site-lisp" "/usr/local/share/emacs/site-lisp/dbgr" "/usr/local/share/emacs/site-lisp/dbgr/common" "/usr/local/share/emacs/site-lisp/dbgr/debugger" "/usr/local/share/emacs/site-lisp/dbgr/lang" "/usr/local/share/emacs/site-lisp/dbgr/common/buffer" "/usr/local/share/emacs/site-lisp/dbgr/common/init" "/usr/local/share/emacs/site-lisp/dbgr/debugger/bashdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/gdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/kshdb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/perldb" "/usr/local/share/emacs/site-lisp/dbgr/debugger/pydbgr" "/usr/local/share/emacs/site-lisp/dbgr/debugger/rdebug" "/usr/local/share/emacs/site-lisp/dbgr/debugger/remake" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan.pl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepan8" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanpl" "/usr/local/share/emacs/site-lisp/dbgr/debugger/trepanx" "/usr/local/share/emacs/site-lisp/dbgr/debugger/zshdb" "/usr/share/emacs/23.1.50/site-lisp" "/usr/share/emacs/23.1.50/site-lisp/anthy" "/usr/share/emacs/23.1.50/site-lisp/cmake-data" "/usr/share/emacs/23.1.50/site-lisp/global" "/usr/share/emacs/23.1.50/site-lisp/mailcrypt" "/usr/share/emacs/23.1.50/site-lisp/ocaml-mode" "/usr/share/emacs/23.1.50/site-lisp/remake" "/usr/share/emacs/site-lisp" "/usr/share/emacs/23.1.50/lisp" "/usr/share/emacs/23.1.50/lisp/url" "/usr/share/emacs/23.1.50/lisp/textmodes" "/usr/share/emacs/23.1.50/lisp/progmodes" "/usr/share/emacs/23.1.50/lisp/play" "/usr/share/emacs/23.1.50/lisp/org" "/usr/share/emacs/23.1.50/lisp/nxml" "/usr/share/emacs/23.1.50/lisp/net" "/usr/share/emacs/23.1.50/lisp/mh-e" "/usr/share/emacs/23.1.50/lisp/mail" "/usr/share/emacs/23.1.50/lisp/language" "/usr/share/emacs/23.1.50/lisp/international" "/usr/share/emacs/23.1.50/lisp/gnus" "/usr/share/emacs/23.1.50/lisp/eshell" "/usr/share/emacs/23.1.50/lisp/erc" "/usr/share/emacs/23.1.50/lisp/emulation" "/usr/share/emacs/23.1.50/lisp/emacs-lisp" "/usr/share/emacs/23.1.50/lisp/calendar" "/usr/share/emacs/23.1.50/lisp/calc"a "/usr/share/emacs/23.1.50/lisp/obsolete" "/usr/share/emacs/23.1.50/leim")
 
 This is an incompressible jumble of stuff most of it I don't have a
 clue about; if someone pressed me as to whether it is what I
 want, I'd have to give an opinion based on empiric use. 
 
-Given the complexity of `load-path`, it is fragile and insecure. I have to hope that name spaces are distinct. _[See `match-possible-signs` inside `calc-arith.el`]_ An Emacs exploit might be to inject a directory into `load-path`; if put far enough down in the string you might not even see it printed when you eval `load-path`. The default setting in Emacs stops showing you a string after so many characters. 
+Given the complexity of `load-path`, it is fragile and insecure. I have to hope that name spaces are distinct. _[See `math-add-abs-approx` inside [calc-arith.el](http://bzr.savannah.gnu.org/lh/emacs/emacs-24/annotate/head:/lisp/calc/calc-arith.el#L214)]_ An Emacs exploit might be to inject a directory into `load-path`; if put far enough down in the string you might not even see it printed when you eval `load-path`. The default setting in Emacs stops showing you a string after so many characters. (I invite people with GNU Emacs go into `*scratch*` and see if your `load-path` variable is chopped off with printed.)
 
 But also judge this in light of my requirement that I want to be able
 to run a development version while there may be an installed version
@@ -150,10 +149,10 @@ find the file associated with `provide 'dbgr`, use the directory that
 file was in as the starting point in a relative file search.
 
 Another slight variation is `require-relative` which uses underneath
-`require` instead of `load`. And finally I give and example which uses
-the form which in fact is mostly used in my project: 
+`require` instead of `load`. And finally I give an example which uses
+the form I mostly use.
 
-Inside `dbgr/debugger/trepan.pl/init.el` 
+Inside [_dbgr/debugger/trepan.pl/init.el_](dbgr/debugger/trepan.pl/init.el):
 
 ```lisp
     (require-relative-list '("../../common/regexp" 
@@ -169,7 +168,7 @@ So for example, I should find `dbgr/common/regexp.el` or the compiled version wh
 
 There are current schools of programming that suggest one writes tests
 or behaviors before one writes code. These schools are abbreviated [TDD](http://en.wikipedia.org/wiki/Test-driven_development)
-(Test-Driven Development) and [[BDD](http://en.wikipedia.org/wiki/Behavior_Driven_Development) (Behavior-Driven Development). 
+(Test-Driven Development) and [BDD](http://en.wikipedia.org/wiki/Behavior_Driven_Development) (Behavior-Driven Development). 
 
 I don't strictly follow this, but I do believe testing is very
 important. A number of basic test frameworks around are modeled off of
@@ -179,11 +178,10 @@ for Java called Junit.
 I looked around for test frameworks for GNU Emacs.
 The [GNU Emacs UnitTesting wiki](http://www.emacswiki.org/emacs/UnitTesting) has a list of them.
 
-The first one I used is called
-[elk-test](http://www.emacswiki.org/emacs/ErtTestLibrary). Then I found
-necromancy's test-unit which he apparently doesn't work on, and
+The first one learned about and had previously used is
+[elk-test](http://www.emacswiki.org/emacs/ErtTestLibrary). Then I found necromancy's test-unit which he apparently doesn't work on, and
 pointed me to [elr ](http://www.emacswiki.org/emacs/ErtTestLibrary)
-which is now developed as part of GNU Emacs. 
+which is now developed as part of GNU Emacs.
 
 Coming back to the requirements again, I need to be able to test each
 module either interactively or in batch. At the time I started working
@@ -196,10 +194,7 @@ However for this talk lemme stick with what I know best to show how
 testing works with [my modifications to necromancy's unit
 test](http://github.com/rocky/emacs-test-unit).
 
-I currently have 39 tests files for this one project which is pretty
-small for my goal, given that there are about 90 Emacs Lisp
-files. However I still have more automated test files than the entire
-Emacs 24 project has using *elr* in "automated tests".
+I currently have [39 tests files](https://github.com/rocky/emacs-dbgr/tree/master/test) for this one project which is pretty small for my goal, given that there are about 90 Emacs Lisp files. Still I have more test files than the entire Emacs 24 project has using *elr* in its ["automated tests"](http://bzr.savannah.gnu.org/lh/emacs/emacs-24/files/head:/test/automated/).
 
 But now let's dive into a test. The *emacs-dbgr* project supports
 quite a a few debuggers and programming languages. In order to do
