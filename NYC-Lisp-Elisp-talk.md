@@ -4,7 +4,7 @@
 
 Hi -- 
 
-Thanks for coming, and thanks to Heow for inviting me. Thanks also to Brian and Meetup for offering this wonderful space. 
+Thanks for coming, and thanks to Heow, [Lisp NYC](http://www.meetup.com/LispNYC/) organizer, for inviting me. Thanks also to Brian and `meetup.com` for offering this wonderful space. 
 
 I don't often give talks, but when I do it is generally on something important to me. Here, this talk is a personal style of Software development that I have come to use in Emacs Lisp. This has made making large Emacs Lisp programs tractable for me.
 
