@@ -19,8 +19,8 @@ Rails". A framework is a little bit like a religion: it makes some
 things easy to do if you go along with it. (And conversely if you
 don't, you can take a lot of flack from the community for not doing so--ask Galileo.)
 
-One of the tenents in Ruby on Rails is a rigorous approach to testing.
-I will go over how I do this in Emacs Lisp. Also imporant to me is
+One of the tenets in Ruby on Rails is a rigorous approach to testing.
+I will go over how I do this in Emacs Lisp. Also imporrant to me is
 building large programs from littler modular smaller ones.
 
 The overall plan is to show a little demo of a large piece of software
@@ -97,7 +97,7 @@ but in practice is never written that way; it would be frowned on if
 it were. 
 
 The first #include instructs a compiler to look in the filesystem relative to where you are now (if the path isn't absolute) while the second says to consider an "include" path. Semantically, the first is used for referring within a project while the latter generally refers to headers outside the project. What's true for headers in C, is also
-true for modules in Ruby 1.9 and greater. There is something called `require` and `require_relative` which works like the two kinds of `#includes` above. In Perl, there is the CPAN module called [_rlib_](http://search.cpan.org/~gbarr/rlib-0.02/rlib.pm).
+true for modules in Ruby 1.9 and greater. There is something called `require` and [`require_relative`](http://extensions.rubyforge.org/rdoc/classes/Kernel.html) which works like the two kinds of `#includes` above. In Perl, there is the CPAN module called [_rlib_](http://search.cpan.org/~gbarr/rlib-0.02/rlib.pm).
 
 ###Load path is evil###
 
