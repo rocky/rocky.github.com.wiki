@@ -4,7 +4,7 @@
 
 Hi -- 
 
-Thanks for coming, and thanks to Heow for inviting me and Brian for offering this wonderful space. 
+Thanks for coming, and thanks to Heow for inviting me. Thanks also to Brian and Meetup for offering this wonderful space. 
 
 I don't often give talks, but when I do it is generally on something important to me. Here, this talk is a personal style of Software development that I have come to use in Emacs Lisp. This has made making large Emacs Lisp programs tractable for me.
 
@@ -131,7 +131,7 @@ In its simplest form one can write:
 
 which simply issues a `load` of `my-module` which is assumed to be
 located inside the same directory as the file that this command comes
-from. Underneath the function `__FILE__` is used. This name corresponds to the same use it has in C, Perl, and Ruby.
+from. Underneath the function `__FILE__` is used. This name corresponds to the same use it has in [C](http://gcc.gnu.org/onlinedocs/cpp/Standard-Predefined-Macros.html), [Perl](http://perldoc.perl.org/perldata.html#Scalar-value-constructors), and [Ruby](http://ruby-doc.org/docs/keywords/1.9/Object.html#method-i-__FILE__).
 
 If you evaluate this inside an Emacs buffer, the file is the one
 that is associated with the buffer. You can also pass an optional
