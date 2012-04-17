@@ -70,7 +70,7 @@ Sounds reasonable? Does this match your expectations?
 A (large) Emacs Lisp program uses modules from many places. Some
 modules reside inside the project and some reside outside. Furthermore there is a certain fluidity here: one may start with a module residing inside the project and then later decide to make it an independent project.
 
-Example: in the debugger front-end project, the linking or testing method might be an internal module. 
+Example: in the debugger front-end project, a module maintaining a circular ring of locations and initial line numbers of positions we have stopped at. 
 
 It so happens that something similar was recognized a long time ago in
 C, where I think they got it right. Consider the difference between:
