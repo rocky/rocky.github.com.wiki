@@ -158,6 +158,8 @@ Inside [`dbgr/debugger/trepan.pl/init.el`](dbgr/debugger/trepan.pl/init.el):
 Note here that I give a list of relative file prefixes. (You can leave off the trailing `.el` or `.elc` if this is not important.
 So for example, I should find `dbgr/common/regexp.el` or the compiled version which ends in `.elc`. 
 
+Also notice that I use _require_ rather than _load_. Were I to use _load_, loading would be much slower because the same lower-level files would be loaded again and again. For testing, forced (re)load of a file is what I want. But otherwise, if the the lower-level file has been loaded I do _not_ want to reload it.
+
 ##Testing##
 
 There are current schools of programming that suggest one writes tests
