@@ -33,15 +33,19 @@ But rather:
 ```C
 DEFUN("buffer-live-p", ... 1, 1, 0, doc: /* non-nil if buffer OBJECT has not been killed... */) 
 (Lisp_Object object)
-{
-  return ((BUFFERP (object) && ! NILP (BVAR (XBUFFER (object), name)))
-	  ? Qt : Qnil);
-}
 ```
 
 And this is another sign of good code: it sometimes creates its own little world.
 
 <tt>DEFUN</tt> is a C macro which has to be used for C functions that are visible in Emacs Lisp. The "1, 1", has to do with indicating the minimum and maximum number of arguments. And there is a place for the document string which is a Emacs Lisp thing, but not a C thing. The macro makes it impossible to forget to include information about the minimum and maximum number of arguments or the docstring.
+
+The code continues: 
+```C
+{
+  return ((BUFFERP (object) && ! NILP (BVAR (XBUFFER (object), name)))
+	  ? Qt : Qnil);
+}
+```
 
 `Qt` is the same as `'t` and `Qnil` is the same as `nil`. `BUFFERP(object)` is roughly like Lisp `(bufferp object)`. Here is the code translated almost verbatim into Emacs Lisp:
 
