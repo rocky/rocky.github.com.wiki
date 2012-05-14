@@ -12,15 +12,15 @@ There were some good questions and some tangents we didn't explore. It was not m
 
 ## Characteristics of Good Code ##
 
-On the LispNY mailing list I made a comment about comparing code from rms and esr. It was not my intent to denigrate esr the person or the work that he has done. But for a couple of reasons I want to substantiate what probably sounded as a flippant remark. Too often in the press for example we loose sight of facts and it becomes a matter of "he said"/"she said". So here I'd like to show you a little bit of code that was written by rms before we delve a little into some code written by esr.
+On the LispNY mailing list I made a comment about comparing code from rms and esr. It was not my intent to denigrate esr as a person or the work that he has done. But for a couple of reasons I want to substantiate what probably sounded as a flippant remark. Too often in the press for example we lose sight of facts and it becomes a matter of he said/she said. So here I'd like to show you a little bit of code that was written by rms before we delve a little into some code written by esr.
 
 And there is another reason for this. I read a lot of code and occasionally I come across really well-written code. Code by Greg Chaitin falls into this category. I think it useful to use good code as something to emulate and to keep in mind. Writing code can be an art and a craft. 
 
 ## Code from the Emacs ##
 
-Here is some of the low-level buffer code from the Emacs source `buffer.c`. According to the copyright it was started 27 years ago, originally by rms. We'll look at the *function buffer-live-p()* . You will notice it and other functions in this file are generally pretty short. This is one characteristic of good code.
+Here is some of the low-level buffer code from the Emacs source `buffer.c`. According to the copyright it was started 27 years ago, originally by rms. We'll look at the *function buffer-live-p()* . You will notice that it and other functions in this file are generally pretty short. This is one characteristic of good code.
 
-But there's something else I think cool. Although the code is written in C, in fact it reads pretty much like Emacs Lisp code. Notice that the function doesn't start out as others might have done in C: 
+But there's something else I think interesting. Although the code is written in C, in fact it reads pretty much like Emacs Lisp code. Notice that the function doesn't start out as others might have done in C: 
 
 ```C
 Lisp_Object buffer-live-p(Lisp_Object object) { ...
@@ -39,11 +39,11 @@ DEFUN("buffer-live-p", ... 1, 1, 0, doc: /* non-nil if buffer OBJECT has not bee
 }
 ```
 
-And this is another sign you sometimes see in good code. It creates its own little world.
+And this is another sign of good code: it sometimes creates its own little world.
 
 <tt>DEFUN</tt> is a C macro which has to be used for C functions that are visible in Emacs Lisp. The "1, 1", has to do with indicating the minimum and maximum number of arguments. And there is a place for the document string which is a Emacs Lisp thing, but not a C thing. The macro makes it impossible to forget to include information about the minimum and maximum number of arguments or the docstring.
 
-`Qt` is the same as `'t` and `Qnil` is the same as `nil`. `BUFFERP(object)` is roughly like Lisp `(bufferp object)`. Here is the code translated almost verbatim in Emacs Lisp:
+`Qt` is the same as `'t` and `Qnil` is the same as `nil`. `BUFFERP(object)` is roughly like Lisp `(bufferp object)`. Here is the code translated almost verbatim into Emacs Lisp:
 
 ```lisp
   (defun buffer-live-p (object)
@@ -65,7 +65,7 @@ And this is another sign you sometimes see in good code. It creates its own litt
   )
 ```
 
-but because C is not Lisp you have to do things more along the lines of the first way which isn't so bad. 
+but because C is not Lisp you have to do things more along the lines of the first way, which isn't so bad. 
 
 The above code comes from current Emacs sources. I went to the [old emacs archive site](ftp://ftp.gnu.org/old-gnu) to pull down the oldest version of Emacs I could find. It doesn't _have buffer-live-p()_, but all of the good qualities I mention are still there. Here is _buffer_list()_ some code from `buffer.c`: 
 
@@ -77,9 +77,9 @@ The above code comes from current Emacs sources. I went to the [old emacs archiv
       return Fmapcar (Qcdr, Vbuffer_alist);
    }
 
-We saw the Q prefix for "Quote" before. The F prefix means "function", an "V" prefix means "variable" .
+We saw the Q prefix for "quote" before. The F prefix means "function", and "V" means "variable" .
 
-Note that doc strings in the newer format are comments while in the older format they are strings just as it is in Emacs lisp.
+Note that doc strings in the newer format are comments while in the older format they are strings just as in Emacs lisp.
 
 And the next function after that *get-buffer()* is basically:
 
@@ -87,7 +87,7 @@ And the next function after that *get-buffer()* is basically:
       return Fcdr (Fassoc (name, Vbuffer_alist));
 ```
 
-When I first looked at Ruby 1.8 core code, also written in C, I a  déjà vu moment with the first time I looked at Emacs Lisp code. (Ruby 1.9 like Emacs 24 code now has more contributors and so is a little messier.) But it also answered the question I had previously struggled with: "How is that Ruby code could be more powerful than Python but be written in half the number of lines of code?". Answer: Like Emacs Lisp it tries to get the primitives correct and tries to emulate the language it implements. When Matz says Ruby is partially borrowed from Lisp, this is one of the aspects that to me comes to mind.
+When I first looked at Ruby 1.8 core code, also written in C, it reminded me of the first time I looked at Emacs Lisp code. (Ruby 1.9 like Emacs 24 code now has more contributors and so is a little messier.) But it also answered a question I had previously struggled with: "How could Ruby code be more powerful than Python but be written in half the number of lines of code?". Answer: Like Emacs Lisp it tries to get the primitives correct and tries to emulate the language it implements. When Matz says Ruby is partially borrowed from Lisp, this is one of the aspects that to me comes to mind.
 
 To bring this back to Emacs Lisp rather than C, consider `simple.el` again from the earliest version of Emacs that is on the Internet 18.59. You will see there lots of short functions *fundamental-mode* , *eval-expression*, *count-lines-region*, *count-line*" and so on. 
 
