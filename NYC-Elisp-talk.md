@@ -80,6 +80,7 @@ The above code comes from current Emacs sources. I went to the [old emacs archiv
    {
       return Fmapcar (Qcdr, Vbuffer_alist);
    }
+```
 
 We saw the Q prefix for "quote" before. The F prefix means "function", and "V" means "variable" .
 
@@ -110,15 +111,15 @@ And if others have thoughts on how I can simplify my tests internal linking, and
 Ok. So now to `gud.el`. And let's start with the one macro I came across there. One of the things `gud.el` has to do is translate Emacs commands into a specific command for a specific debugger. For example debuggers have a command to clear a breakpoint which sends a string to a real debugger. It might be "clear" as in gdb, or "B" in the Perl debugger, "db" in xdb (although I'm not sure what that is). In order to do this gud uses a macro called *gud-def()*. Here is the definition for removing a breakpoint in gdb:
 
 ```lisp
-  (gud-def gud-remove "clear %f:%l" "\C-d" "Remove breakpoint at current line")
+(gud-def gud-remove "clear %f:%l" "\C-d" "Remove breakpoint at current line")
 ```
 
 which expands to:
 
 ```lisp
 (progn
-   (defalias gud-remove 
- (lambda (arg) '("Remove breakpoint at current line")
+  (defalias gud-remove 
+     (lambda (arg) '("Remove breakpoint at current line")
        (interactive "p")
        (if (not gud-running) (gud-call "clear %f:l" arg))))
    (local-set-key "\C-c\C-d" 'gud-remove)
@@ -150,13 +151,13 @@ Finally, "frame" in Emacs came to mean something else. Esr's only fault here was
 Let's get back to what is needed. There is the location as reported by the debugger, and then gud needs to find a corresponding location in a buffer. But "marks" are what Emacs generally uses for locations. And although a `cons` node may fit two items like file and line number, one is now boxed. Suppose I want to add in a column number later? Do I then go to a list? Then I'd have to change code with:
 
 ```lisp
-    (cdr gud-last-frame)
+(cdr gud-last-frame)
 ```
 
 to:
 
 ```lisp
-    (cddr gud-last-frame).
+(cddr gud-last-frame).
 ```
 
 If this is encapsulated through an accessor, no change is needed in filename extraction.
@@ -186,7 +187,7 @@ Another problem with the variables *gud-last-frame* and *gud-last-last-frame* is
 The solution for this is actually very simple: make the variable buffer-local to the process that is running the debugger. 
 As for *gud-last-last-frame* , just the name should be a hack warning. In emacs-dbgr I haven't needed to do this. I suspect that saving a previous copy of the location is a weakness of the overall logic.
 
-In *emacs-dbgr) I have a circular queue or a "ring" of positions which I use for saving the most recent positions seen. 
+In *emacs-dbgr* I have a circular queue or a "ring" of positions which I use for saving the most recent positions seen. 
 
 ## Elisp Structure Issues ##
 
@@ -195,9 +196,7 @@ There are a few Common-Lisp structures in my code. Common Lisp allows a print ho
 One last thing that bothered me when using structures is the awkward access. We saw the description of a debugger information put in a command buffer. 
 
 ```lisp
-(defstruct dbgr-cmdbuf-info
-   bp-list ...
-  ..)
+(defstruct dbgr-cmdbuf-info bp-list ... )
 ```
 
 To retrieve the value of the bp-list field of variable dbgr-srcbuf-info, we use:
