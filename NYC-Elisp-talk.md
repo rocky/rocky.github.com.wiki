@@ -71,7 +71,7 @@ The code continues:
 
 but because C is not Lisp you have to do things more along the lines of the first way, which isn't so bad. 
 
-The above code comes from current Emacs sources. I went to the [old emacs archive site](ftp://ftp.gnu.org/old-gnu) to pull down the oldest version of Emacs I could find. It doesn't _have buffer-live-p()_, but all of the good qualities I mention are still there. Here is _buffer_list()_ some code from `buffer.c`: 
+The above code comes from current Emacs sources. I went to the [old emacs archive site](ftp://ftp.gnu.org/old-gnu) to pull down the oldest version of Emacs I could find. It doesn't _have buffer-live-p()_, but all of the good qualities I mention are still there. Here is _buffer_list()_ code from `buffer.c`: 
 
 ```lisp
    DEFUN ("buffer-list", Fbuffer_list, Sbuffer_list, 0, 0, 0,
@@ -107,7 +107,7 @@ And if others have thoughts on how I can simplify my tests internal linking, and
 
 ## gud-def macro ##
 
-Ok. So now to `gud.el`. And let's start with the one macro I came across there. One of the things gud.el has to do is translate Emacs commands into a specific command for a specific debugger. For example debuggers have a command to clear a breakpoint which sends a string to a real debugger. It might be "clear" as in gdb, or "B" in the perl debugger, "db" in xdb (although I'm not sure what that is). In order to do this gud uses a macro called gud-def(). Here is the definition for removing a breakpoint in gdb:
+Ok. So now to `gud.el`. And let's start with the one macro I came across there. One of the things `gud.el` has to do is translate Emacs commands into a specific command for a specific debugger. For example debuggers have a command to clear a breakpoint which sends a string to a real debugger. It might be "clear" as in gdb, or "B" in the Perl debugger, "db" in xdb (although I'm not sure what that is). In order to do this gud uses a macro called *gud-def()*. Here is the definition for removing a breakpoint in gdb:
 
 ```lisp
   (gud-def gud-remove "clear %f:%l" "\C-d" "Remove breakpoint at current line")
@@ -141,13 +141,13 @@ Now we consider something that is worse. Consider the variables *gud-last-frame*
 (defvar gud-last-last-frame nil)
 ```
 
-Let's leave aside the fact that those comments aren't part of the doc-string for the variable, which is probably just a reflection of this being old and unmaintained code. Elsewhere you'll see a reference in the comments to gud-tag-frame which doesn't exist.
+Let's leave aside the fact that those comments aren't part of the doc-string for the variable, which is probably just a reflection of this being old and unmaintained code. Elsewhere you'll see a reference in the comments to `gud-tag-frame` which doesn't exist.
 
 Weird, if not incorrect, is the suggestion that a file and line number is the same as the current program counter. And using "frame" for "file and line number" is a bit of an exaggeration. It is something I have found in other esr code. Of course, "frame" can be a programming-language term to refer to a place during execution, and this kind of object does contains a location which includes a file name and line number. But often programming frames have more information, such a program counter, pointer to the parent frame, and access to the evaluation environment. In programming languages which provide limited access to a frame such Python and Perl, the frame also holds the name of the function you are inside of. gud's definition of "frame" is a pale imitation of what programming language frames typically hold.
 
-Finally, "frame" in Emacs came to means something else. Esr's only fault here was selecting a vague name. But a better term I think would have been "location"; that's what I use in emacs-dbgr. Code written by rms generally doesn't have either the exaggeration, ambiguity or weakness of thinking that esr exhibits here. 
+Finally, "frame" in Emacs came to mean something else. Esr's only fault here was selecting a vague name. But a better term I think would have been "location"; that's what I use in *emacs-dbgr*. Code written by rms generally doesn't have either the exaggeration, ambiguity or weakness of thinking that is exhibited here. 
 
-Let's get back to what is needed. There is the location as reported by the debugger, and then gud needs to find a corresponding location in a buffer. But "marks" are what Emacs generally uses for locations. And although a cons node may fit two items like file and line number, one is now boxed. Suppose I want to add in a column number later? Do I then go to a list? Then I'd have to change code with:
+Let's get back to what is needed. There is the location as reported by the debugger, and then gud needs to find a corresponding location in a buffer. But "marks" are what Emacs generally uses for locations. And although a `cons` node may fit two items like file and line number, one is now boxed. Suppose I want to add in a column number later? Do I then go to a list? Then I'd have to change code with:
 
 ```lisp
     (cdr gud-last-frame)
@@ -216,8 +216,8 @@ But the only variable that is a *dbgr-cmdbuf-info* struct is a variable called *
 
 where `dbgr-sget` is a macro. 
 
-## Adding a new debugger 
-##
-I had originally intended to show how to add a new debugger. I like the idea of having a debugger added in for this presentation. So I tried adding the stock Python debugger pdb. This was a pretty good choice since pdb deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
+## Adding a new debugger ##
 
-Overall I was pretty pleased with how quickly I hammered this out. I was also pleased by how I could take existing tests and customize them for the pdb strings and behavior. I see that this automatically checks out properly. However there was a little bit of automake and configure boilerplate that is not of much interest. I then considered doing what they do in cooking shows where they show preparing stuffing for a turkey, and then skip to another turkey that has been already plated and is waiting for its garnish. But I'm probably too much of a turkey to pull it off. So I'll stop here and take comments and questions. 
+I had originally intended to show how to add a new debugger. I like the idea of having a debugger added in for this presentation. So I tried adding the stock Python debugger *pdb*. This was a pretty good choice since *pdb *deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
+
+Overall I was pretty pleased with how quickly I hammered this out. I was also pleased by how I could take existing tests and customize them for the *pdb* output and behavior. I see automatically that this checks out properly. However there was a little bit of *automake* and *configure* boilerplate that is not of much interest. I then considered doing what they do in cooking shows where they show preparing stuffing for a turkey, and then skip to another turkey that has been already plated and is waiting for its garnish. But I'm probably too much of a turkey to pull it off. So I'll stop here and take comments and questions. 
