@@ -1,4 +1,4 @@
-#Lisp NYC Talk#
+#2012 Lisp NYC Talk -- Scaling Elisp Code#
 
 ##Introduction##
 
