@@ -217,6 +217,6 @@ where `dbgr-sget` is a macro.
 
 ## Adding a new debugger ##
 
-I had originally intended to show how to add a new debugger. I like the idea of having a debugger added in for this presentation. So I tried adding the stock Python debugger *pdb*. This was a pretty good choice since *pdb *deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
+I had originally intended to show how to add a new debugger. I like the idea of having a debugger added in for this presentation. So I tried adding the stock Python debugger *pdb*. This was a pretty good choice since *pdb* deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
 
 Overall I was pretty pleased with how quickly I hammered this out. I was also pleased by how I could take existing tests and customize them for the *pdb* output and behavior. I see automatically that this checks out properly. However there was a little bit of *automake* and *configure* boilerplate that is not of much interest. I then considered doing what they do in cooking shows where they show preparing stuffing for a turkey, and then skip to another turkey that has been already plated and is waiting for its garnish. But I'm probably too much of a turkey to pull it off. So I'll stop here and take comments and questions. 
