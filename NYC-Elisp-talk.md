@@ -87,23 +87,23 @@ And the next function after that *get-buffer()* is basically:
       return Fcdr (Fassoc (name, Vbuffer_alist));
 ```
 
-When I first looked at Ruby 1.8 core code, also written in C, it reminded me of the first time I looked at Emacs Lisp code. (Ruby 1.9 like Emacs 24 code now has more contributors and so is a little messier.) But it also answered a question I had previously struggled with: "How could Ruby code be more powerful than Python but be written in half the number of lines of code?". Answer: Like Emacs Lisp it tries to get the primitives correct and tries to emulate the language it implements. When Matz says Ruby is partially borrowed from Lisp, this is one of the aspects that to me comes to mind.
+When I first looked at Ruby 1.8 core code, also written in C, it reminded me of the first time I looked at Emacs Lisp code. (Ruby 1.9 like Emacs 24 code now has more contributors and so is a little messier.) But it also answered a question I had previously struggled with: "How could Ruby code be more powerful than Python even though it's written in half the number of lines?" Answer: Like Emacs Lisp it tries to get the primitives correct and tries to emulate the language it implements. When Matz says Ruby is partially borrowed from Lisp, this is one of the aspects that comes to mind.
 
-To bring this back to Emacs Lisp rather than C, consider `simple.el` again from the earliest version of Emacs that is on the Internet 18.59. You will see there lots of short functions *fundamental-mode* , *eval-expression*, *count-lines-region*, *count-line*" and so on. 
+To bring this back to Emacs Lisp rather than C, consider `simple.el` again from the earliest version of Emacs that is on the Internet, 18.59. You will see there lots of short functions *fundamental-mode* , *eval-expression*, *count-lines-region*, *count-line*" and so on. 
 
-Again, I use 18.59 because this is the most unambiguously rms code. Current versions of *simple.el* are well, not so simple.
+Again, I use 18.59 because this is the code most unambiguously written by rms. Current versions of *simple.el* are, well, not so simple.
 
-So to sum up here. Lots of little functions. In a way this mirrors what I said last time about how I prefer lots of files with each file being short. 
+So, to sum up here: Lots of little functions. In a way this mirrors what I said last time about how I prefer lots of files with each file being short. 
 
-In the last talk, I described how I do testing and how I link internal modules together. Later when I go into other details of the code you may find other customizations and conveniences to try to make the code  a friendlier environment for me to work in. 
+In the last talk, I described how I do testing and how I link internal modules together. Later when I go into other details of the code you may find other customizations and conveniences to try to make the code  a friendlier environment to work in. 
 
 Don't get me wrong: one does this *only* when one finds something lacking. If C had docstrings and a way to specify minimum and maximum arguments, I imagine rms would not have added as much mechanism here.
 
-And if others have thoughts on how I can simplify my tests internal linking, and other things I'll mention I'm open replacing what I have.
+And if others have thoughts on how I can simplify my tests internal linking, and other things I'll mention I'm open to replacing what I have.
 
 ## gud-def macro ##
 
-Ok. So now to `gud.el`. And let's start with the one macro I came across there. One of the things gud.el has to do is translate Emacs commands into a specific command for a specific debugger. For example debuggers have a command to clear a breakpoint which sends a string to a real debugger. It might be "clear" as it is in gdb or "B" in the perl debugger, "db" in xdb (whatever that is). In order to do this gud uses a macro called gud-def(). Here is the definition for removing a breakpoint in gdb:
+Ok. So now to `gud.el`. And let's start with the one macro I came across there. One of the things gud.el has to do is translate Emacs commands into a specific command for a specific debugger. For example debuggers have a command to clear a breakpoint which sends a string to a real debugger. It might be "clear" as in gdb, or "B" in the perl debugger, "db" in xdb (although I'm not sure what that is). In order to do this gud uses a macro called gud-def(). Here is the definition for removing a breakpoint in gdb:
 
 ```lisp
   (gud-def gud-remove "clear %f:%l" "\C-d" "Remove breakpoint at current line")
@@ -123,7 +123,7 @@ which expands to:
 
 But it isn't clear to me that the above couldn't have been done inside a regular function. Using macros when they are not needed is not a good idea as it may lead to unnecessary complication.
 
-Now we consider more evil stuff. Consider variables *gud-last-frame* and *gud-last-last-frame* : 
+Now we consider something that is worse. Consider the variables *gud-last-frame* and *gud-last-last-frame* : 
 
 ```lisp
 ;; Where gud-display-frame should put the debugging arrow; a cons of
@@ -137,15 +137,13 @@ Now we consider more evil stuff. Consider variables *gud-last-frame* and *gud-la
 (defvar gud-last-last-frame nil)
 ```
 
-Let's leave aside the fact that those comments aren't part of the doc-string for the variable. That is probably just a reflection of this being old and unmaintained code. Elsehwere you'll see a reference in comments to gud-tag-frame which doesn't exist.
+Let's leave aside the fact that those comments aren't part of the doc-string for the variable, which is probably just a reflection of this being old and unmaintained code. Elsewhere you'll see a reference in the comments to gud-tag-frame which doesn't exist.
 
-Weird, if not incorrect is the suggestion that a file and line number is the same as the current program counter. And using "frame" for "file and line number" is a bit of an exaggeration. It is something I have found in other esr code. 
+Weird, if not incorrect, is the suggestion that a file and line number is the same as the current program counter. And using "frame" for "file and line number" is a bit of an exaggeration. It is something I have found in other esr code. Of course, "frame" can be a programming-language term to refer to a place during execution, and this kind of object does contains a location which includes a file name and line number. But often programming frames have more information, such a program counter, pointer to the parent frame, and access to the evaluation environment. In programming languages which provide limited access to a frame such Python and Perl, the frame also holds the name of the function you are inside of. gud's definition of "frame" is a pale imitation of what programming language frames typically hold.
 
-Yes, "frame" can be a programming-language term to refer to a place during execution. That kind of object does contains a location which includes a file name and line number. But often programming frames have more information, such a program counter, pointer to the parent frame, and access to the evaluation environment. In programming languages which provide limited access to a frame such Python and Perl, the frame also holds the name of the function you are inside. gud's definition of "frame" is a pale imitation of what programming language frames typically hold.
+Finally, "frame" in Emacs came to means something else. Esr's only fault here was selecting a vague name. But a better term I think would have been "location"; that's what I use in emacs-dbgr. Code written by rms generally doesn't have either the exaggeration, ambiguity or weakness of thinking that esr exhibits here. 
 
-Finally, "frame" in Emacs came to means something else. This wasn't strictly esr's fault other than selecting a vague name. But a better term I think would have been "location"; that's what I use in emacs-dbgr. Code written by rms generally doesn't have either the over-exaggeration, ambiguity or weakness of thinking that you have here. 
-
-Let's get back to what is needed. There is the location as reported by the debugger, and then gud needs to find a corresponding location in a buffer. But "marks" are what Emacs generally uses for locations. And although a cons node may fit two items like file and line number, one is now boxed. Suppose I want to later add in a column number? I then go to a list? Ok, but then I'd have to change a code with:
+Let's get back to what is needed. There is the location as reported by the debugger, and then gud needs to find a corresponding location in a buffer. But "marks" are what Emacs generally uses for locations. And although a cons node may fit two items like file and line number, one is now boxed. Suppose I want to add in a column number later? Do I then go to a list? Then I'd have to change code with:
 
 ```lisp
     (cdr gud-last-frame)
@@ -157,9 +155,9 @@ to:
     (cddr gud-last-frame).
 ```
 
-If I encapsulated this in accessors no change is needed in filename extraction.
+If this is encapsulated through an accessor, no change is needed in filename extraction.
 
-Compare with what the struct is use for location. (From dbgr/commmon/loc.el): 
+Compare this with the `struct` used in *emacs-dbgr* for location. (From dbgr/commmon/loc.el): 
 
 ```lisp
 (defstruct dbgr-loc
@@ -177,20 +175,20 @@ want to save the values that were seen/requested originally."
 )
 ```
 
-By making the distinction between the debugger's way of reporting a location from Emacs', the two don't actually have to have the same line number. When the buffer is edited the location automatically adjusted by Emacs.
+By making a distinction between the debugger's way and Emacs's way of reporting a location, the two locations don't actually have to have the same line number. When the buffer is edited, the location is automatically adjusted by Emacs.
 
-Another problem with variables *gud-last-frame* and *gud-last-last-frame* is that these are global variables. Even though Emacs can debug lots of buffers and run lots of processes, you can't debug more than one program at a time. Perhaps this is not a *serious * limitation, but it is an *unnecessary* limitation. And it is one that folks have observed several times and noted as undesirable. 
+Another problem with the variables *gud-last-frame* and *gud-last-last-frame* is that these are global. Even though Emacs can debug lots of buffers and run lots of processes, you can't debug more than one program at a time. Perhaps this is not a serious limitation, but it is an unnecessary one. And it is one that people have occasionally noted as undesirable. 
 
 The solution for this is actually very simple: make the variable buffer-local to the process that is running the debugger. 
-As for *gud-last-last-frame* , just the name should be a hack warning. In emacs-dbgr I've not had the need to use this; I suspect that this is a weakness of the overall logic.
+As for *gud-last-last-frame* , just the name should be a hack warning. In emacs-dbgr I haven't needed to do this. I suspect that saving a previous copy of the location is a weakness of the overall logic.
 
-In *emacs-dbgr) I have a circular queue or a "ring" of positions which I use for allowing one to review the most recent positions stopped at. 
+In *emacs-dbgr) I have a circular queue or a "ring" of positions which I use for saving the most recent positions seen. 
 
 ## Elisp Structure Issues ##
 
-There are a few Common-Lisp structures in my code. Common Lisp allows one to provide a print hook for each structure, but Emacs Lisp doesn't support this. So I have written custom "describe" methods. Here is the one for the command buffer. [do that] Here is the one for a source buffer <em>do that</em>.
+There are a few Common-Lisp structures in my code. Common Lisp allows a print hook for each structure, but Emacs Lisp doesn't support this. So I have written custom "describe" methods. Here is the one for the command buffer. [do that] Here is the one for a source buffer. [do that]
 
-One last thing that bothered me when using structures is the awkwardness in access. We saw the description of a debugger information put in a command buffer. 
+One last thing that bothered me when using structures is the awkward access. We saw the description of a debugger information put in a command buffer. 
 
 ```lisp
 (defstruct dbgr-cmdbuf-info
@@ -198,13 +196,13 @@ One last thing that bothered me when using structures is the awkwardness in acce
   ..)
 ```
 
-To retrieve the value of the bp-list field of variable dbgr-srcbuf-info, one uses:
+To retrieve the value of the bp-list field of variable dbgr-srcbuf-info, we use:
 
 ```
 (dbgr-cmdbuf-info-bp-list dbgr-cmdbuf-info)
 ```
 
-To me the field the "bp-list" aspect is camouflaged by the dash that comes before. And that is an awful lot of verbiage. To set the *bp-list* field even more verbiage is needed. 
+The field "bp-list" is camouflaged by the dash that precedes it. And that is an awful lot of verbiage. To set the *bp-list* field even more verbiage is needed. 
 
 But the only variable that is a *dbgr-cmdbuf-info* struct is a variable called *dbgr-cmdbuf-info* , an Emacs buffer-local variable. So right now I have instead:
 
@@ -214,8 +212,8 @@ But the only variable that is a *dbgr-cmdbuf-info* struct is a variable called *
 
 where `dbgr-sget` is a macro. 
 
-## Adding a new debugger ##
+## Adding a new debugger 
+##
+I had originally intended to show how to add a new debugger. I like the idea of having a debugger added in for this presentation. So I tried adding the stock Python debugger pdb. This was a pretty good choice since pdb deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
 
-I was going to show how to add a new debugger. I like the idea of having a debugger added in honor of this presentation. So I tried adding the stock Python debugger pdb. This was a pretty good choice since pdb deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
-
-Overall I was pretty pleased with how quickly I hammered this out. I was also pleased by how I could take existing tests and customize that for the pdb strings and behavior I am and see that this automatically checks out properly. However there was a little bit of automake and configure boilerplate that is not of much interest. I then considered doing what they do in cooking shows where the beginning steps in are done in basting a turkey. And then skip to another turkey that has been already basted for several hours, which is ready to have the final garnish put on. But I'm probably too much of a turkey to pull it off. So I'll stop here and take comments and questions. 
+Overall I was pretty pleased with how quickly I hammered this out. I was also pleased by how I could take existing tests and customize them for the pdb strings and behavior. I see that this automatically checks out properly. However there was a little bit of automake and configure boilerplate that is not of much interest. I then considered doing what they do in cooking shows where they show preparing stuffing for a turkey, and then skip to another turkey that has been already plated and is waiting for its garnish. But I'm probably too much of a turkey to pull it off. So I'll stop here and take comments and questions. 
