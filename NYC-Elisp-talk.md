@@ -109,6 +109,7 @@ Ok. So now to `gud.el`. And let's start with the one macro I came across there. 
 
 which expands to:
 
+```lisp
 (progn
    (defalias gud-remove 
  (lambda (arg) '("Remove breakpoint at current line")
@@ -116,6 +117,7 @@ which expands to:
        (if (not gud-running) (gud-call "clear %f:l" arg))))
    (local-set-key "\C-c\C-d" 'gud-remove)
    (global-set-key (vconcat gud-key-prefix "\C-d") 'gud-remove))
+```
 
 But it isn't clear to me that the above couldn't have been done inside a regular function. Using macros when they are not needed is not a good idea as it may lead to unnecessary complication.
 
@@ -146,7 +148,9 @@ Let's get back to what is needed. There is the location as reported by the debug
 ```lisp
     (cdr gud-last-frame)
 ```
+
 to:
+
 ```lisp
     (cddr gud-last-frame).
 ```
