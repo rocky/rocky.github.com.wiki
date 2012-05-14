@@ -8,7 +8,7 @@ Thanks again for coming and thanks to Anthony and Andrew for making this happen.
 
 If you happened to be at the last talk I gave, I have made a couple of corrections and edits to the slides and talk text. Anthony has kindly made a video available. Down the line, I'll try to add annotations to that. 
 
-There were some good questions and some tangents we didn't explore. It was not my intention to avoid answering questions, but since they were tangents we had to cut them off so as to be able finish prepared stuff. Some of the things I was thinking but dared not say lest it lead to further discussion, or inaccuracies of what I said will eventually be in the annotations.
+There were some good questions and some tangents we didn't explore. It was not my intention to avoid answering questions, but since they were tangents we had to cut them off so as to be able finish prepared stuff. Some of the things I was thinking but dared not say lest they lead to further digressions, and corrections of some inaccuracies, will eventually be in the annotations.
 
 ## Characteristics of Good Code ##
 
