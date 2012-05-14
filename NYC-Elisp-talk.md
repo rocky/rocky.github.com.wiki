@@ -41,7 +41,7 @@ DEFUN("buffer-live-p", ... 1, 1, 0, doc: /* non-nil if buffer OBJECT has not bee
 
 And this is another sign you sometimes see in good code. It creates its own little world.
 
-<tt>DEFUN</tt> is a C macro which has to be used for C functions that are visible in Emacs Lisp. The "1, 1", has to do with indicating the minimum and maximum number of arguments. And there is a place for the document string which is a Emacs Lisp thing, but not a C thing.
+<tt>DEFUN</tt> is a C macro which has to be used for C functions that are visible in Emacs Lisp. The "1, 1", has to do with indicating the minimum and maximum number of arguments. And there is a place for the document string which is a Emacs Lisp thing, but not a C thing. The macro makes it impossible to forget to include information about the minimum and maximum number of arguments or the docstring.
 
 `Qt` is the same as `'t` and `Qnil` is the same as `nil`. `BUFFERP(object)` is roughly like Lisp `(bufferp object)`. Here is the code translated almost verbatim in Emacs Lisp:
 
@@ -87,11 +87,11 @@ And the next function after that *get-buffer()* is basically:
       return Fcdr (Fassoc (name, Vbuffer_alist));
 ```
 
-When I first looked at Ruby 1.8 core code, also written in C, I had this deja vu moment of first time I looked at Emacs Lisp code. (Ruby 1.9 like Emacs 24 code now has more contributors and so is a little messier.) But it also answered the question I had previously struggled with: "How is that Ruby code could be more powerful than Python but be written in half the number of lines of code?". Answer: Like Emacs Lisp it tries to get the primitives correct and tries to emulate the language it implements. When Matz says Ruby is partially borrowed from Lisp, this is one of the aspects that to me comes to mind.
+When I first looked at Ruby 1.8 core code, also written in C, I a  déjà vu moment with the first time I looked at Emacs Lisp code. (Ruby 1.9 like Emacs 24 code now has more contributors and so is a little messier.) But it also answered the question I had previously struggled with: "How is that Ruby code could be more powerful than Python but be written in half the number of lines of code?". Answer: Like Emacs Lisp it tries to get the primitives correct and tries to emulate the language it implements. When Matz says Ruby is partially borrowed from Lisp, this is one of the aspects that to me comes to mind.
 
-To bring this back to Emacs Lisp rather than C, consider `simple.el` again from the earliest version of Emacs that is on the Internet 18.59. You will see there lots of short functions "fundamental-mode" , "eval-expression", "count-lines-region", "count-lines" and so on. 
+To bring this back to Emacs Lisp rather than C, consider `simple.el` again from the earliest version of Emacs that is on the Internet 18.59. You will see there lots of short functions *fundamental-mode* , *eval-expression*, *count-lines-region*, *count-line*" and so on. 
 
-Again, I use 18.59 because this is the most unambiguously rms code. Current versions of "simple.el" are well, not so simple.
+Again, I use 18.59 because this is the most unambiguously rms code. Current versions of *simple.el* are well, not so simple.
 
 So to sum up here. Lots of little functions. In a way this mirrors what I said last time about how I prefer lots of files with each file being short. 
 
@@ -105,7 +105,9 @@ And if others have thoughts on how I can simplify my tests internal linking, and
 
 Ok. So now to `gud.el`. And let's start with the one macro I came across there. One of the things gud.el has to do is translate Emacs commands into a specific command for a specific debugger. For example debuggers have a command to clear a breakpoint which sends a string to a real debugger. It might be "clear" as it is in gdb or "B" in the perl debugger, "db" in xdb (whatever that is). In order to do this gud uses a macro called gud-def(). Here is the definition for removing a breakpoint in gdb:
 
+```lisp
   (gud-def gud-remove "clear %f:%l" "\C-d" "Remove breakpoint at current line")
+```
 
 which expands to:
 
@@ -177,12 +179,12 @@ want to save the values that were seen/requested originally."
 
 By making the distinction between the debugger's way of reporting a location from Emacs', the two don't actually have to have the same line number. When the buffer is edited the location automatically adjusted by Emacs.
 
-Another problem with variables "gud-last-frame" and "gud-last-last-frame" is that these are global variables. Even though Emacs can debug lots of buffers and run lots of processes, you can't debug more than one program at a time. Perhaps this is not a *serious *limitation, but it is an *unnecessary* limitation. And it is one that folks have observed several times and noted as undesirable. 
+Another problem with variables *gud-last-frame* and *gud-last-last-frame* is that these are global variables. Even though Emacs can debug lots of buffers and run lots of processes, you can't debug more than one program at a time. Perhaps this is not a *serious * limitation, but it is an *unnecessary* limitation. And it is one that folks have observed several times and noted as undesirable. 
 
 The solution for this is actually very simple: make the variable buffer-local to the process that is running the debugger. 
-As for gud-last-last-frame, just the name "gud-last-last-frame" should be a hack warning. In emacs-dbgr I've not had the need to use this; I suspect that this is a weakness of the overall logic.
+As for *gud-last-last-frame* , just the name should be a hack warning. In emacs-dbgr I've not had the need to use this; I suspect that this is a weakness of the overall logic.
 
-In emacs-dbgr I have a circular queue or a "ring" of positions which I use for allowing one to review the most recent positions stopped at. 
+In *emacs-dbgr) I have a circular queue or a "ring" of positions which I use for allowing one to review the most recent positions stopped at. 
 
 ## Elisp Structure Issues ##
 
@@ -202,9 +204,9 @@ To retrieve the value of the bp-list field of variable dbgr-srcbuf-info, one use
 (dbgr-cmdbuf-info-bp-list dbgr-cmdbuf-info)
 ```
 
-To me the field the "bp-list" aspect is camouflaged by the dash that comes before. And that is an awful lot of verbiage. To set the "bp-list" field even more verbiage is needed. 
+To me the field the "bp-list" aspect is camouflaged by the dash that comes before. And that is an awful lot of verbiage. To set the *bp-list* field even more verbiage is needed. 
 
-But the only variable that is a dbgr-cmdbuf-info struct is a variable called dbgr-cmdbuf-info, an Emacs buffer-local variable. So right now I have instead:
+But the only variable that is a *dbgr-cmdbuf-info* struct is a variable called *dbgr-cmdbuf-info* , an Emacs buffer-local variable. So right now I have instead:
 
 ```lisp
 (dbgr-sget 'cmdbuf-info 'bp)
