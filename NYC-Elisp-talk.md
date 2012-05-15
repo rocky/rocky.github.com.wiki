@@ -154,7 +154,7 @@ Let's leave aside the fact that those comments aren't part of the doc-string for
 
 Weird, if not incorrect is the suggestion that a file and line number is the same as the current program counter. And using "frame" for "file and line number" is a bit of an exaggeration. Of course, "frame" can be a programming-language term to refer to a place during execution, and this kind of object does contains a location which includes a file name and line number. But programming frames typically have more information, such a program counter, pointer to the parent frame, and access to the evaluation environment. In programming languages which provide limited access to a frame such Python and Perl, the frame also holds the name of the function you are inside of. gud's definition of "frame" is a pale imitation of what programming language frames typically hold.
 
-Finally, "frame" in Emacs came to means something else. The only fault here was selecting a vague name. But a better term I think would have been "location"; that's what I use in emacs-dbgr. Emacs code, especially that written, by rms generally doesn't have either the exaggeration, ambiguity or weakness of thinking that is exhibited here. 
+Finally, "frame" in Emacs came to means something else. The only fault here was selecting a vague name. But a better term I think would have been "location"; that's what I use in emacs-dbgr. Emacs code, especially that written by rms, generally doesn't have either the exaggeration, ambiguity or weakness of thinking that is exhibited here. 
 
 #### No encapsulation: a bare cons node is used ####
 
