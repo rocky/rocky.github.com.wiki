@@ -151,7 +151,7 @@ But `gud-last-frame` and `gud-last-last-frame` are somewhat bad.
 
 Let's leave aside the fact that those comments aren't part of the doc-string for the variable. That is probably just a reflection of this being old and unmaintained code. Elsehwere you'll see a reference in comments to gud-tag-frame which doesn't exist.
 
-### Problems with gud-last-frame ### 
+### Problems with gud-last-frame ###
 
 Weird, if not incorrect is the suggestion that a file and line number
 is the same as the current program counter. And using "frame" for "file and line number" is a bit of an exaggeration. It is something I have found in other esr code. 
@@ -160,7 +160,7 @@ Yes, "frame" can be a programming-language term to refer to a place during execu
 
 Finally, "frame" in Emacs came to means something else. This wasn't strictly esr's fault other than selecting a vague name. But a better term I think would have been "location"; that's what I use in emacs-dbgr. Code written by rms generally doesn't have either the over-exaggeration, ambiguity or weakness of thinking that you have here. 
 
-#### No encapsulation: a bare cons node is used #### 
+#### No encapsulation: a bare cons node is used ####
 
 Let's get back to what is needed. There is the location as reported by the debugger, and then gud needs to find a corresponding location in a buffer. But "marks" are what Emacs generally uses for locations. And although a cons node may fit two items like file and line number, one is now boxed. Suppose I want to later add in a column number? I then go to a list? Ok, but then I'd have to change a code with:
 
