@@ -134,7 +134,7 @@ Is efficiency a concern here? No, because these functions basically get created 
 
 ## gud-last-frame ##
 
-Whether to use a macro for `gud-def1 is probably a matter of taste. 
+Whether to use a macro for `gud-def` is probably a matter of taste. 
 But `gud-last-frame` and `gud-last-last-frame` are not very good.
 ```lisp
 ;; Where gud-display-frame should put the debugging arrow; a cons of
