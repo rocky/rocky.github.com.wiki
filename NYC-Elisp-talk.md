@@ -148,7 +148,7 @@ But `gud-last-frame` and `gud-last-last-frame` are not very good.
 (defvar gud-last-last-frame nil)
 ```
 
-Let's leave aside the fact that those comments aren't part of the doc-string for the variable. That is probably just a reflection of this being old and unmaintained code. Elsehwere you'll see a reference in comments to gud-tag-frame which doesn't exist.
+Let's leave aside the fact that those comments aren't part of the doc-string for the variable. That is probably just a reflection of this being old and unmaintained code. Elsewhere you'll see a reference in comments to gud-tag-frame which doesn't exist.
 
 ### Problems with gud-last-frame ###
 
