@@ -12,9 +12,9 @@ There were some good questions and some tangents we didn't explore. It was not m
 
 ## What Makes Good Elisp Code? ##
 
-On the LispNY mailing list I made a comment about comparing code from two people. I read a lot of code and occasionally I come across really well-written code. But what makes it good? 
+On the LispNY mailing list I made a comment about comparing code from two people. I read a lot of code and occasionally I come across really well-written code. But what makes Elisp code good? 
 
-A glib answer is good code. And I'm not sure I'll be able to answer that in full, but I want to focus on short functions/methods and sometimes good code creates its own interesting world. 
+A glib answer is: the same things that make code in general good. I can't explain this completely here, but for now I want to focus on short functions and methods. Sometimes good code creates its own interesting world. 
 
 Let me say here, this is my own opinion and you might not agree. I can't prove that either of the bullet items makes good code and I don't have statistical evidence either.
 
@@ -98,7 +98,7 @@ And the next function after that *get-buffer()* is basically:
       return Fcdr (Fassoc (name, Vbuffer_alist));
 ```
 
-So one wonders why write this in C at all? My guess is that getting a list of buffers or a buffer with a particular name is used a lot. So rms wanted this to be fast. 
+So one wonders why write this in C at all? My guess is that getting a list of buffers or a buffer with a particular name is used a lot, so it had to be fast.
 
 Now consider real Emacs lisp code from `simple.el` from that early version of Emacs. You will see there lots of short functions *fundamental-mode* , *eval-expression*, *count-lines-region*, *count-line*, and so on. 
 
@@ -126,11 +126,11 @@ which expands to:
 
 Question: could this be done using a function? 
 
-The actual macro is a little more complicated than what shown here; for example you don't have to pass a string as the second argument, or a docstring. But if `gud-def` allows this, I think this feature-itis. Virtually all of the uses of `gud-def` are like I've shown here. 
+The actual macro is a little more complicated than what is shown here; for example you don't have to pass the second argument as a string.  `gud-def` allows this complication, which looks like feature-itis to me. Virtually all of the uses of `gud-def` are like the ones that I've shown here. 
 
 I think this *could* be easily written as a function even with the additional (gratuitous) complexity. 
 
-Is efficiency a concern here? No, because these functions basically get created and defined once thought the course of loading `gud`. 
+Is efficiency a concern here? No, because these functions basically get created and defined once throughout the course of loading `gud`. 
 
 ## gud-last-frame ##
 
@@ -152,10 +152,9 @@ Let's leave aside the fact that those comments aren't part of the doc-string for
 
 ### Problems with gud-last-frame ###
 
-Weird, if not incorrect is the suggestion that a file and line number
-is the same as the current program counter. And using "frame" for "file and line number" is a bit of an exaggeration. It is something I have found in other esr code. Of course, "frame" can be a programming-language term to refer to a place during execution, and this kind of object does contains a location which includes a file name and line number. But programming frames typically have more information, such a program counter, pointer to the parent frame, and access to the evaluation environment. In programming languages which provide limited access to a frame such Python and Perl, the frame also holds the name of the function you are inside of . gud's definition of "frame" is a pale imitation of what programming language frames typically hold.
+Weird, if not incorrect is the suggestion that a file and line number is the same as the current program counter. And using "frame" for "file and line number" is a bit of an exaggeration. Of course, "frame" can be a programming-language term to refer to a place during execution, and this kind of object does contains a location which includes a file name and line number. But programming frames typically have more information, such a program counter, pointer to the parent frame, and access to the evaluation environment. In programming languages which provide limited access to a frame such Python and Perl, the frame also holds the name of the function you are inside of. gud's definition of "frame" is a pale imitation of what programming language frames typically hold.
 
-Finally, "frame" in Emacs came to means something else. Esr's only fault here was selecting a vague name. But a better term I think would have been "location"; that's what I use in emacs-dbgr. Code written by rms generally doesn't have either the exaggeration, ambiguity or weakness of thinking that is exhibited here. 
+Finally, "frame" in Emacs came to means something else. The only fault here was selecting a vague name. But a better term I think would have been "location"; that's what I use in emacs-dbgr. Emacs code, especially that written, by rms generally doesn't have either the exaggeration, ambiguity or weakness of thinking that is exhibited here. 
 
 #### No encapsulation: a bare cons node is used ####
 
@@ -239,7 +238,7 @@ Does `dbgr-sget` need to be a macro? Strictly speaking, I don't think so. Howeve
 
 ## Summary ##
 
-In sum, I've tried to show some of the small-simple functions that Emacs Lisp uses at the base level, even when in C. This I think is good. These functions also make my slide presentation simple.
+In sum, I've tried to show some of the small, simple functions that Emacs Lisp uses at the base level, even when in C, which I think is good practice. These functions also make my slide presentation simple.
 
 Also I've tried to show specific places where we can break out of the shackles of the environment. In this talk this was accomplished by using the *defun* macro; in my last talk it was by internal linking.  
 
@@ -247,4 +246,4 @@ Also I've tried to show specific places where we can break out of the shackles o
 
 I had originally intended to show how to add a new debugger. I like the idea of having a debugger added in for this presentation. So I tried adding the stock Python debugger *pdb.* This was a pretty good choice since *pdb* deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
 
-Overall I was pretty pleased with how quickly I hammered this out. I was also pleased by how I could take existing tests and customize them for the pdb strings and behavior. I see that this automatically checks out properly. However there was a little bit of *automake* and *configure* boilerplate that is not of much interest. I then considered doing what they do in cooking shows where they show preparing stuffing for a turkey, and skip to another turkey that has already been plated and is waiting for its garnish. But I'm probably too much of a turkey to pull it off. So I'll stop here and take comments and questions. 
+Overall I was pretty pleased with how quickly I hammered this out. I was also pleased by how I could take existing tests and customize them for the pdb strings and behavior. I see that this automatically checks out properly. However there was a little bit of *automake* and *configure* boilerplate that is not of much interest. I then considered doing what they do in cooking shows where they show preparing stuffing for a turkey, and skip to another turkey that has already been put on a plate and is waiting for its garnish. But I'm probably too much of a turkey to pull it off. So I'll stop here and take comments and questions. 
