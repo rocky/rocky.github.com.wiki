@@ -4,23 +4,27 @@
 
 Hi - 
 
-Thanks again for coming and thanks to Anthony and Andrew for making this happen.
+Thanks again for coming and thanks to Anthony and Andrew for making this happen. Thanks also to google for providing for providing the space and for all the good things it has done and has continued to do. [Google summer of code]. But praising an organization tends to obscures the fact that it is made up of great individuals. 
 
 If you happened to be at the last talk I gave, I have made a couple of corrections and edits to the slides and talk text. Anthony has kindly made a video available. Down the line, I'll try to add annotations to that. 
 
-There were some good questions and some tangents we didn't explore. It was not my intention to avoid answering questions, but since they were tangents we had to cut them off so as to be able finish prepared stuff. Some of the things I was thinking but dared not say lest they lead to further digressions, and corrections of some inaccuracies, will eventually be in the annotations.
+There were some good questions and some tangents we didn't explore. It was not my intention to avoid answering questions, but since they were tangents we had to cut them off so as to be able finish prepared stuff. Some of the things I was thinking but dared not say lest it lead to further discussion, or inaccuracies of what I said will eventually be in the annotations.
 
-## Characteristics of Good Code ##
+## What Makes Good Elisp Code? ##
 
-On the LispNY mailing list I made a comment about comparing code from rms and esr. It was not my intent to denigrate esr as a person or the work that he has done. But for a couple of reasons I want to substantiate what probably sounded as a flippant remark. Too often in the press for example we lose sight of facts and it becomes a matter of he said/she said. So here I'd like to show you a little bit of code that was written by rms before we delve a little into some code written by esr.
+On the LispNY mailing list I made a comment about comparing code from two people. I read a lot of code and occasionally I come across really well-written code. But what makes it good? 
 
-And there is another reason for this. I read a lot of code and occasionally I come across really well-written code. Code by Greg Chaitin falls into this category. I think it useful to use good code as something to emulate and to keep in mind. Writing code can be an art and a craft. 
+A glib answer is good code. And I'm not sure I'll be able to answer that in full, but I want to focus on short functions/methods and sometimes good code creates its own interesting world. 
 
-## Code from the Emacs ##
+Let me say here, this is my own opinion and you might not agree. I can't prove that either of the bullet items makes good code and I don't have statistical evidence either.
 
-Here is some of the low-level buffer code from the Emacs source `buffer.c`. According to the copyright it was started 27 years ago, originally by rms. We'll look at the *function buffer-live-p()* . You will notice that it and other functions in this file are generally pretty short. This is one characteristic of good code.
+And please don't get unnecessarily creative. Einstein didn't invent Relativity willy nilly. He had admiration for Classical Physics and gave up only after not being able to make it work.
 
-But there's something else I think interesting. Although the code is written in C, in fact it reads pretty much like Emacs Lisp code. Notice that the function doesn't start out as others might have done in C: 
+## From Emacs C Source Code ##
+
+Here is some of the low-level buffer code from the Emacs source `buffer.c`. We'll look at the *function buffer-live-p()* . It and other functions in this file are generally pretty short. This is one characteristic of good code.
+
+But there's something else I think cool. Although the code is written in C, in fact it reads pretty much like Emacs Lisp code. Notice that the function doesn't start out as others might have done in C: 
 
 ```C
 Lisp_Object buffer-live-p(Lisp_Object object) { ...
@@ -33,21 +37,22 @@ But rather:
 ```C
 DEFUN("buffer-live-p", ... 1, 1, 0, doc: /* non-nil if buffer OBJECT has not been killed... */) 
 (Lisp_Object object)
-```
-
-And this is another sign of good code: it sometimes creates its own little world.
-
-<tt>DEFUN</tt> is a C macro which has to be used for C functions that are visible in Emacs Lisp. The "1, 1", has to do with indicating the minimum and maximum number of arguments. And there is a place for the document string which is a Emacs Lisp thing, but not a C thing. The macro makes it impossible to forget to include information about the minimum and maximum number of arguments or the docstring.
-
-The code continues: 
-```C
 {
   return ((BUFFERP (object) && ! NILP (BVAR (XBUFFER (object), name)))
 	  ? Qt : Qnil);
 }
 ```
 
-`Qt` is the same as `'t` and `Qnil` is the same as `nil`. `BUFFERP(object)` is roughly like Lisp `(bufferp object)`. Here is the code translated almost verbatim into Emacs Lisp:
+And this is another sign you sometimes see in good code. It creates its own little world.
+
+<tt>DEFUN</tt> is a C macro which has to be used for C functions that are visible in Emacs Lisp. The "1, 1", has to do with indicating the minimum and maximum number of arguments. And there is a place for the document string which is a Emacs Lisp thing, but not a C thing. The macro makes it impossible to forget to include information about the minimum and maximum number of arguments or the docstring.
+
+Is this tasteful? I think it is an effective way to ensure those Lisp characteristics get inserted. It bridges the gap between C and Lisp a little.
+
+But also notice: 
+
+### C Code Reads Like Lisp Code! ###
+`Qt` is the same as `'t` and `Qnil` is the same as `nil`. `BUFFERP(object)` is roughly like Lisp `(bufferp object)`. Here is the code translated almost verbatim in Emacs Lisp:
 
 ```lisp
   (defun buffer-live-p (object)
@@ -69,9 +74,11 @@ The code continues:
   )
 ```
 
-but because C is not Lisp you have to do things more along the lines of the first way, which isn't so bad. 
+but because C is not Lisp you have to do things more along the lines of the first way which isn't so bad. 
 
-The above code comes from current Emacs sources. I went to the [old emacs archive site](ftp://ftp.gnu.org/old-gnu) to pull down the oldest version of Emacs I could find. It doesn't _have buffer-live-p()_, but all of the good qualities I mention are still there. Here is _buffer_list()_ code from `buffer.c`: 
+### Lisp-like code from Emacs 18.59 ###
+
+The above code comes from current Emacs sources. I went to the [old emacs archive site](ftp://ftp.gnu.org/old-gnu) to pull down the oldest version of Emacs I could find. It doesn't _have buffer-live-p()_, but all of the good qualities I mention are still there. Here is _buffer_list()_ some code from `buffer.c`: 
 
 ```lisp
    DEFUN ("buffer-list", Fbuffer_list, Sbuffer_list, 0, 0, 0,
@@ -80,11 +87,10 @@ The above code comes from current Emacs sources. I went to the [old emacs archiv
    {
       return Fmapcar (Qcdr, Vbuffer_alist);
    }
-```
 
-We saw the Q prefix for "quote" before. The F prefix means "function", and "V" means "variable" .
+We saw the Q prefix for "Quote" before. The F prefix means "function", an "V" prefix means "variable" .
 
-Note that doc strings in the newer format are comments while in the older format they are strings just as in Emacs lisp.
+Note that doc strings in the newer format are comments while in the older format they are strings just as it is in Emacs lisp.
 
 And the next function after that *get-buffer()* is basically:
 
@@ -92,43 +98,44 @@ And the next function after that *get-buffer()* is basically:
       return Fcdr (Fassoc (name, Vbuffer_alist));
 ```
 
-When I first looked at Ruby 1.8 core code, also written in C, it reminded me of the first time I looked at Emacs Lisp code. (Ruby 1.9 like Emacs 24 code now has more contributors and so is a little messier.) But it also answered a question I had previously struggled with: "How could Ruby code be more powerful than Python even though it's written in half the number of lines?" Answer: Like Emacs Lisp it tries to get the primitives correct and tries to emulate the language it implements. When Matz says Ruby is partially borrowed from Lisp, this is one of the aspects that comes to mind.
+So one wonders why write this in C at all? My guess is that getting a list of buffers or a buffer with a particular name is used a lot. So rms wanted this to be fast. 
 
-To bring this back to Emacs Lisp rather than C, consider `simple.el` again from the earliest version of Emacs that is on the Internet, 18.59. You will see there lots of short functions *fundamental-mode* , *eval-expression*, *count-lines-region*, *count-line*" and so on. 
+Now consider real Emacs lisp code from `simple.el` from that somewhat early version of Emacs. You will see there lots of short functions *fundamental-mode* , *eval-expression*, *count-lines-region*, *count-line*" and so on. 
 
-Again, I use 18.59 because this is the code most unambiguously written by rms. Current versions of *simple.el* are, well, not so simple.
-
-So, to sum up here: Lots of little functions. In a way this mirrors what I said last time about how I prefer lots of files with each file being short. 
-
-In the last talk, I described how I do testing and how I link internal modules together. Later when I go into other details of the code you may find other customizations and conveniences to try to make the code  a friendlier environment to work in. 
-
-Don't get me wrong: one does this *only* when one finds something lacking. If C had docstrings and a way to specify minimum and maximum arguments, I imagine rms would not have added as much mechanism here.
-
-And if others have thoughts on how I can simplify my tests internal linking, and other things I'll mention I'm open to replacing what I have.
+So to sum up here. Lots of little functions. In a way this mirrors what I said last time about how I prefer lots of files with each file being short. 
 
 ## gud-def macro ##
 
-Ok. So now to `gud.el`. And let's start with the one macro I came across there. One of the things `gud.el` has to do is translate Emacs commands into a specific command for a specific debugger. For example debuggers have a command to clear a breakpoint which sends a string to a real debugger. It might be "clear" as in gdb, or "B" in the Perl debugger, "db" in xdb (although I'm not sure what that is). In order to do this gud uses a macro called *gud-def()*. Here is the definition for removing a breakpoint in gdb:
+Ok. So now to `gud.el`. And let's start with the one macro I came across there. One of the things gud.el has to do is translate Emacs commands into a specific command for a specific debugger. For example debuggers have a command to clear a breakpoint which sends a string to a real debugger. It might be "clear" as it is in gdb or "B" in the perl debugger, "db" in xdb (whatever that is). In order to do this gud uses a macro called gud-def(). Here is the definition for removing a breakpoint in gdb:
 
 ```lisp
-(gud-def gud-remove "clear %f:%l" "\C-d" "Remove breakpoint at current line")
+  (gud-def gud-remove "clear %f:%l" "\C-d" "Remove breakpoint at current line")
 ```
 
 which expands to:
 
 ```lisp
 (progn
-  (defalias gud-remove 
-     (lambda (arg) '("Remove breakpoint at current line")
+   (defalias gud-remove 
+ (lambda (arg) '("Remove breakpoint at current line")
        (interactive "p")
        (if (not gud-running) (gud-call "clear %f:l" arg))))
    (local-set-key "\C-c\C-d" 'gud-remove)
    (global-set-key (vconcat gud-key-prefix "\C-d") 'gud-remove))
 ```
 
-But it isn't clear to me that the above couldn't have been done inside a regular function. Using macros when they are not needed is not a good idea as it may lead to unnecessary complication.
+Question: could this be done using a function? 
 
-Now we consider something that is worse. Consider the variables *gud-last-frame* and *gud-last-last-frame* : 
+The actual macro is a little more complicated than what shown here, for example you don't have to pass a string as the second argument, or a docstring. But if `gud-def` allows this, I think this feature-itis. Virtually all of the uses of `gud-def` are like I've shown here. 
+
+I think this *could* be easily written as a function even with the additional (gratuitous) complexity. 
+
+Is efficiency a concern here? No, because these functions basically get created and defined once thought the course of loading `gud`. 
+
+## gud-last-frame ##
+
+Whether to use a macro for `gud-def1 is probably a matter of taste. 
+But `gud-last-frame` and `gud-last-last-frame` are somewhat bad.
 
 ```lisp
 ;; Where gud-display-frame should put the debugging arrow; a cons of
@@ -142,27 +149,49 @@ Now we consider something that is worse. Consider the variables *gud-last-frame*
 (defvar gud-last-last-frame nil)
 ```
 
-Let's leave aside the fact that those comments aren't part of the doc-string for the variable, which is probably just a reflection of this being old and unmaintained code. Elsewhere you'll see a reference in the comments to `gud-tag-frame` which doesn't exist.
+Let's leave aside the fact that those comments aren't part of the doc-string for the variable. That is probably just a reflection of this being old and unmaintained code. Elsehwere you'll see a reference in comments to gud-tag-frame which doesn't exist.
 
-Weird, if not incorrect, is the suggestion that a file and line number is the same as the current program counter. And using "frame" for "file and line number" is a bit of an exaggeration. It is something I have found in other esr code. Of course, "frame" can be a programming-language term to refer to a place during execution, and this kind of object does contains a location which includes a file name and line number. But often programming frames have more information, such a program counter, pointer to the parent frame, and access to the evaluation environment. In programming languages which provide limited access to a frame such Python and Perl, the frame also holds the name of the function you are inside of. gud's definition of "frame" is a pale imitation of what programming language frames typically hold.
+### Problems with gud-last-frame ### 
 
-Finally, "frame" in Emacs came to mean something else. Esr's only fault here was selecting a vague name. But a better term I think would have been "location"; that's what I use in *emacs-dbgr*. Code written by rms generally doesn't have either the exaggeration, ambiguity or weakness of thinking that is exhibited here. 
+Weird, if not incorrect is the suggestion that a file and line number
+is the same as the current program counter. And using "frame" for "file and line number" is a bit of an exaggeration. It is something I have found in other esr code. 
 
-Let's get back to what is needed. There is the location as reported by the debugger, and then gud needs to find a corresponding location in a buffer. But "marks" are what Emacs generally uses for locations. And although a `cons` node may fit two items like file and line number, one is now boxed. Suppose I want to add in a column number later? Do I then go to a list? Then I'd have to change code with:
+Yes, "frame" can be a programming-language term to refer to a place during execution. That kind of object does contains a location which includes a file name and line number. But often programming frames have more information, such a program counter, pointer to the parent frame, and access to the evaluation environment. In programming languages which provide limited access to a frame such Python and Perl, the frame also holds the name of the function you are inside. gud's definition of "frame" is a pale imitation of what programming language frames typically hold.
+
+Finally, "frame" in Emacs came to means something else. This wasn't strictly esr's fault other than selecting a vague name. But a better term I think would have been "location"; that's what I use in emacs-dbgr. Code written by rms generally doesn't have either the over-exaggeration, ambiguity or weakness of thinking that you have here. 
+
+#### No encapsulation: a bare cons node is used #### 
+
+Let's get back to what is needed. There is the location as reported by the debugger, and then gud needs to find a corresponding location in a buffer. But "marks" are what Emacs generally uses for locations. And although a cons node may fit two items like file and line number, one is now boxed. Suppose I want to later add in a column number? I then go to a list? Ok, but then I'd have to change a code with:
 
 ```lisp
-(cdr gud-last-frame)
+    (cdr gud-last-frame)
 ```
 
 to:
 
 ```lisp
-(cddr gud-last-frame).
+    (cddr gud-last-frame).
 ```
 
-If this is encapsulated through an accessor, no change is needed in filename extraction.
+If I encapsulated this in accessors no change is needed in filename extraction.
 
-Compare this with the `struct` used in *emacs-dbgr* for location. (From dbgr/commmon/loc.el): 
+#### gud-last-last-frame ####
+
+As for *gud-last-last-frame* , just the name should be a hack warning. In emacs-dbgr I've not had the need to use this; I suspect that this is a weakness of the overall logic.
+
+#### Is a global variable ####
+
+Another problem with variables *gud-last-frame* and *gud-last-last-frame* is that these are global variables. Even though Emacs can debug lots of buffers and run lots of processes, you can't debug more than one program at a time. Perhaps this is not a *serious * limitation, but it is an *unnecessary* limitation. And it is one that folks have observed several times and noted as undesirable. 
+
+## emacs-dbgr location ##
+
+The solution for this is actually very simple: make the variable buffer-local to the process that is running the debugger. 
+
+In *emacs-dbgr* I have a circular queue or a "ring" of positions which I use for allowing one to review the most recent positions stopped at. 
+
+
+Compare with what the struct is use for location. (From dbgr/commmon/loc.el): 
 
 ```lisp
 (defstruct dbgr-loc
@@ -171,7 +200,7 @@ file-name (via a buffer) and a line number (via an offset), we
 want to save the values that were seen/requested originally."
    num           ;; If there is a number such as a breakpoint or frame
                  ;; number associated with this location this is set.
-                 ;; Nil otherwise.
+                 ;; nil otherwise.
    filename  
    line-number
    column-number ;; Column offset within line
@@ -180,32 +209,27 @@ want to save the values that were seen/requested originally."
 )
 ```
 
-By making a distinction between the debugger's way and Emacs's way of reporting a location, the two locations don't actually have to have the same line number. When the buffer is edited, the location is automatically adjusted by Emacs.
-
-Another problem with the variables *gud-last-frame* and *gud-last-last-frame* is that these are global. Even though Emacs can debug lots of buffers and run lots of processes, you can't debug more than one program at a time. Perhaps this is not a serious limitation, but it is an unnecessary one. And it is one that people have occasionally noted as undesirable. 
-
-The solution for this is actually very simple: make the variable buffer-local to the process that is running the debugger. 
-As for *gud-last-last-frame* , just the name should be a hack warning. In emacs-dbgr I haven't needed to do this. I suspect that saving a previous copy of the location is a weakness of the overall logic.
-
-In *emacs-dbgr* I have a circular queue or a "ring" of positions which I use for saving the most recent positions seen. 
+By making the distinction between the debugger's way of reporting a location from Emacs', the two don't actually have to have the same line number. When the buffer is edited the location automatically adjusted by Emacs.
 
 ## Elisp Structure Issues ##
 
-There are a few Common-Lisp structures in my code. Common Lisp allows a print hook for each structure, but Emacs Lisp doesn't support this. So I have written custom "describe" methods. Here is the one for the command buffer. [do that] Here is the one for a source buffer. [do that]
+There are a few Common-Lisp structures in my code. Common Lisp allows one to provide a print hook for each structure, but Emacs Lisp doesn't support this. So I have written custom "describe" methods. Here is the one for the command buffer. [do that] Here is the one for a source buffer <em>do that</em>.
 
-One last thing that bothered me when using structures is the awkward access. We saw the description of a debugger information put in a command buffer. 
+One last thing that bothered me when using structures is the awkwardness in access. We saw the description of a debugger information put in a command buffer. 
 
 ```lisp
-(defstruct dbgr-cmdbuf-info bp-list ... )
+(defstruct dbgr-cmdbuf-info
+   bp-list ...
+  ..)
 ```
 
-To retrieve the value of the bp-list field of variable dbgr-srcbuf-info, we use:
+To retrieve the value of the bp-list field of variable dbgr-srcbuf-info, one uses:
 
 ```
 (dbgr-cmdbuf-info-bp-list dbgr-cmdbuf-info)
 ```
 
-The field "bp-list" is camouflaged by the dash that precedes it. And that is an awful lot of verbiage. To set the *bp-list* field even more verbiage is needed. 
+To me the field the "bp-list" aspect is camouflaged by the dash that comes before. And that is an awful lot of verbiage. To set the *bp-list* field even more verbiage is needed. 
 
 But the only variable that is a *dbgr-cmdbuf-info* struct is a variable called *dbgr-cmdbuf-info* , an Emacs buffer-local variable. So right now I have instead:
 
@@ -215,8 +239,16 @@ But the only variable that is a *dbgr-cmdbuf-info* struct is a variable called *
 
 where `dbgr-sget` is a macro. 
 
+Does `dbgr-sget` need to be a macro? Strictly speaking, I don't think so. However in contrast to `gud-def` accessing field inside a structure isn't done once over the course of loading the package. It's done over and over again. So here I think using a macro, and it is a simple one at that, makes since. You may disagree though.
+
+## Summary ##
+
+In sum, I've tried to show some of the small-simple functions that Emacs Lisp uses at the base level, even when in C. This I think is good. These functions also make my slide presentation simple.
+
+Also I've tried to show speciic places where one can break out of the nshackles of the environment. Here using the defun macro. In the last talk it was how to do internal linking.  
+
 ## Adding a new debugger ##
 
-I had originally intended to show how to add a new debugger. I like the idea of having a debugger added in for this presentation. So I tried adding the stock Python debugger *pdb*. This was a pretty good choice since *pdb* deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
+I was going to show how to add a new debugger. I like the idea of having a debugger added in honor of this presentation. So I tried adding the stock Python debugger pdb. This was a pretty good choice since pdb deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
 
-Overall I was pretty pleased with how quickly I hammered this out. I was also pleased by how I could take existing tests and customize them for the *pdb* output and behavior. I see automatically that this checks out properly. However there was a little bit of *automake* and *configure* boilerplate that is not of much interest. I then considered doing what they do in cooking shows where they show preparing stuffing for a turkey, and then skip to another turkey that has been already plated and is waiting for its garnish. But I'm probably too much of a turkey to pull it off. So I'll stop here and take comments and questions. 
+Overall I was pretty pleased with how quickly I hammered this out. I was also pleased by how I could take existing tests and customize that for the pdb strings and behavior I am and see that this automatically checks out properly. However there was a little bit of automake and configure boilerplate that is not of much interest. I then considered doing what they do in cooking shows where the beginning steps in are done in basting a turkey. And then skip to another turkey that has been already basted for several hours, which is ready to have the final garnish put on. But I'm probably too much of a turkey to pull it off. So I'll stop here and take comments and questions. 
