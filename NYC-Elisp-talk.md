@@ -4,7 +4,7 @@
 
 Hi - 
 
-Thanks again for coming and thanks to Anthony and Andrew for making this happen. Thanks also to google for providing for providing the space and for all the good things it has done and has continued to do. [Google summer of code]. But praising an organization tends to obscures the fact that it is made up of great individuals. And please
+Thanks again for coming and thanks to Anthony and Andrew for making this happen. Thanks also to google for providing for providing the space and for all the good things it has done and has continued to do. [Google summer of code]. But praising an organization tends to obscures the fact that it is made up of great individuals.
 
 If you happened to be at the last talk I gave, I have made a couple of corrections and edits to the slides and talk text. Anthony has kindly made a video available. Down the line, I'll try to add annotations to that. 
 
