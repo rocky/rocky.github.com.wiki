@@ -18,13 +18,13 @@ A glib answer is: the same things that make code in general good. I can't explai
 
 Let me say here, this is my own opinion and you might not agree. I can't prove that either of the bullet items makes good code and I don't have statistical evidence either.
 
-And please don't get unnecessarily creative. Einstein didn't invent Relativity willy nilly. He had admiration for Newtonian Physics and gave up only after not being able to make it work.
+Let me also add that it's bad idea to get unnecessarily creative. Einstein didn't invent Relativity willy nilly. He had admiration for Newtonian Physics and gave up only after not being able to make it work.
 
 ## From Emacs C Source Code ##
 
 Here is some of the low-level buffer code from the Emacs source `buffer.c`. We'll look at the *function buffer-live-p()* . It and other functions in this file are generally pretty short. This is one characteristic of good code.
 
-But there's something else I think interesting. Although the code is written in C, in fact it reads pretty much like Emacs Lisp code. Notice that the function doesn't start out as others might have done in C: 
+But there's something else I think interesting. Although the code is written in C, in fact it reads pretty much like Emacs Lisp code. Notice that the function doesn't start out as others might have in C: 
 
 ```C
 Lisp_Object buffer-live-p(Lisp_Object object) { ...
@@ -45,7 +45,7 @@ DEFUN("buffer-live-p", ... 1, 1, 0, doc: /* non-nil if buffer OBJECT has not bee
 
 And this is another sign of good code: it sometimes creates its own little world. 
 
-<tt>DEFUN</tt> is a C macro which has to be used for C functions that are visible in Emacs Lisp. The "1, 1", has to do with indicating the minimum and maximum number of arguments. And there is a place for the document string which is a Emacs Lisp thing, but not a C thing. The macro makes it impossible to forget to include information about the minimum and maximum number of arguments or the docstring.
+<tt>DEFUN</tt> is a C macro which has to be used for C functions that are visible in Emacs Lisp. The "1, 1," has to do with indicating the minimum and maximum number of arguments. And there is a place for the document string which is a Emacs Lisp thing, but not a C thing. The macro makes it impossible to forget to include information about the minimum and maximum number of arguments or the docstring.
 
 Is this tasteful? I think it is an effective way to ensure those Lisp characteristics get inserted. It helps bridge the gap between C and Lisp.
 
