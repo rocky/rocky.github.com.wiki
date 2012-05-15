@@ -87,6 +87,7 @@ The above code comes from current Emacs sources. I went to the [old emacs archiv
    {
       return Fmapcar (Qcdr, Vbuffer_alist);
    }
+```
 
 We saw the Q prefix for "Quote" before. The F prefix means "function", and "V" means "variable" .
 
