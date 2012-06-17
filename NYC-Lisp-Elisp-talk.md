@@ -1,6 +1,19 @@
-#2012 Lisp NYC Talk -- Scaling Elisp Code#
+2012 Lisp NYC Talk -- Scaling Elisp Code
+========================================
 
-##Introduction##
+* [Introduction](#intro)
+* [Development Requirements](#requirements)
+* [The Linking Problem](#linking)
+    * [Internal versus External](#internal-vs-external)
+    * [Load path is evil](#load-path-is-evil)
+    * [Emacs-load-relative](#emacs-load-relative)
+* [Testing](#testing)
+    * [test-unit](emacs-test-unit)
+    * [Running Tests in Batch](#batch)
+
+<a name="intro"/>
+Introduction
+------------
 
 Hi -- 
 
@@ -36,7 +49,9 @@ Now that you have some sense of what I'm working on let me totally
 switch to the other end of my spectrum -- the development environment
 I work in.
 
-##Requirements##
+<a name="requirements"/>
+Development Requirements
+------------------------
 
 Here are the things that are important to me.
 
@@ -61,10 +76,11 @@ are still modules, so see 1..4 above. _Implications:_
 
 Sounds reasonable? Does this match your expectations?
 
-- - - -
+<a name="linking"/>
+The Linking Problem
+-------------------
 
-##The Linking problem##
-
+<a name="internal-vs-external"/>
 ###Internal versus External###
 
 A (large) Emacs Lisp program uses modules from many places. Some
@@ -99,6 +115,7 @@ it were.
 The first #include instructs a compiler to look in the filesystem relative to where you are now (if the path isn't absolute) while the second says to consider an "include" path. Semantically, the first is used for referring within a project while the latter generally refers to headers outside the project. What's true for headers in C, is also
 true for modules in Ruby 1.9 and greater. There is something called `require` and [`require_relative`](http://extensions.rubyforge.org/rdoc/classes/Kernel.html) which works like the two kinds of `#includes` above. In Perl, there is the CPAN module called [_rlib_](http://search.cpan.org/~gbarr/rlib-0.02/rlib.pm).
 
+<a name="load-path-is-evil"/>
 ###Load path is evil###
 
 In Emacs Lisp, the thing that is like Ruby's $LOAD_PATH global variable in Ruby is called, well, `load-path`. (Ruby does borrow from Lisp.) But I think `load-path` is evil. Go into GNU Emacs and look at your `load-path`. Here's mine: 
@@ -115,6 +132,7 @@ But also judge this in light of my requirement that I want to be able
 to run a development version while there may be an installed version
 around. `load-path` may be consulted in `load()`, `load-library()` and `require()` when an explicit file name is not used. However `load` can be given a specific file prefix and that's what I want. 
 
+<a name="emacs-load-relative">
 ###Emacs-load-relative###
 
 I wrote
@@ -160,7 +178,9 @@ So for example, I should find `dbgr/common/regexp.el` or the compiled version wh
 
 Also notice that I use _require_ rather than _load_. Were I to use _load_, loading would be much slower because the same lower-level files would be loaded again and again. For testing, forced (re)load of a file is what I want. But otherwise, if the the lower-level file has been loaded I do _not_ want to reload it.
 
-##Testing##
+<a name="testing"/>
+Testing
+-------
 
 There are current schools of programming that suggest one writes tests
 or behaviors before one writes code. These schools are abbreviated [TDD](http://en.wikipedia.org/wiki/Test-driven_development)
@@ -182,6 +202,7 @@ on this, *elr* was a little deficient in running tests in batch mode.
 But I see now that this has been fixed. So I will eventually redo my
 tests. 
 
+<a name="test-unit"/>
 ###emacs-test-unit###
 However for this talk lemme stick with what I know best to show how
 testing works with [my modifications to techromancy's unit
@@ -273,6 +294,7 @@ are optional as are the setting of globals: `dbg-name`, `loc-pat`
 to debug into `loc-match()` I can do that. I'll have to copy
 `loc-match` to `M-x edebug-defun` it. 
   
+<a name="batch"/>
 ###Running tests in batch###
 
 To run all the tests I have them strung together in a GNU Makefile. I
