@@ -8,7 +8,7 @@
 * [emacs-dbgr's location structure](#dbgr-loc-struct)
 * [Elisp Structure Issues](#elisp-struct-issues)
 * [Summary](#summary)
-* [Prologue: adding a new debugger](#prologue)
+* [Epilogue: adding a new debugger](#epilogue)
 
 Introduction
 ------------
@@ -266,9 +266,9 @@ In sum, I've tried to show some of the small, simple functions that Emacs Lisp u
 
 Also I've tried to show specific places where we can break out of the shackles of the environment. In this talk this was accomplished by using the *defun* macro; in my last talk it was by internal linking.  
 
-Prologue: Adding a new debugger
+Epilogue: Adding a new debugger
 ------------------------------
-<a name="prologue"/>
+<a name="epilogue"/>
 
 I had originally intended to show how to add a new debugger. I like the idea of having a debugger added in for this presentation. So I tried adding the stock Python debugger *pdb.* This was a pretty good choice since *pdb* deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
 
