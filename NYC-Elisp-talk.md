@@ -3,7 +3,7 @@
 
 * [Introduction](#intro)
 * [What Makes Good Elisp Code?](#good-code?)
-* [Interesting Emacs C Source Code]](#emacs-c-code) 
+* [Interesting Emacs C Source Code](#emacs-c-code) 
 * [Problem with gud: `gud-last-frame`](#gud-last-frame)
 * [emacs-dbgr's location structure](#dbgr-loc-struct)
 * [Elisp Structure Issues](#elisp-struct-issues)
