@@ -10,9 +10,9 @@
 * [Summary](#summary)
 * [Epilogue: adding a new debugger](#epilogue)
 
+<a name="intro"/>
 Introduction
 ------------
-<a name="intro"/>
 
 Hi - 
 
@@ -22,9 +22,9 @@ If you happened to be at the last talk I gave, I have made a couple of correctio
 
 There were some good questions and some tangents we didn't explore. It was not my intention to avoid answering questions, but since they were tangents, we had to cut them off so as to be able finish the prepared stuff. Some of the things I was thinking but couldn't say  lest they lead to further digressions, and corrections of some inaccuracies, will eventually appear in the annotations.
 
+<a name="good-code?"/>
 What Makes Good Elisp Code?
 ---------------------------
-<a name="good-code?"/>
 
 On the LispNY mailing list I made a comment about comparing code from two people. I read a lot of code and occasionally I come across really well-written code. But what makes Elisp code good? 
 
@@ -34,9 +34,9 @@ Let me say here, this is my own opinion and you might not agree. I can't prove t
 
 Let me also add that it's bad idea to get unnecessarily creative. Einstein didn't invent Relativity willy nilly. He had admiration for Newtonian Physics and gave up only after not being able to make it work.
 
+<a name="emacs-c-code"/>
 Interesting Emacs C Source Code
 ------------------------
-<a name="emacs-c-code"/>
 
 Here is some of the low-level buffer code from the Emacs source `buffer.c`. We'll look at the *function buffer-live-p()* . It and other functions in this file are generally pretty short. This is one characteristic of good code.
 
@@ -198,9 +198,9 @@ As for *gud-last-last-frame* , just the name should be a hack warning. In emacs-
 
 Another problem with variables *gud-last-frame* and *gud-last-last-frame* is that these are global variables. Even though Emacs can debug lots of buffers and run lots of processes, you can't debug more than one program at a time. Perhaps this is not a serious limitation, but it is an unnecessary one. And it is one that people have occasionally noted as undesirable.
 
+<a name="dbgr-loc-struct"/>
 emacs-dbgr's location structure
 -------------------------------
-<a name="dbgr-loc-struct"/>
 
 The solution for this is actually very simple: make the variable buffer-local to the process that is running the debugger. 
 
@@ -227,9 +227,9 @@ want to save the values that were seen/requested originally."
 
 By making a distinction between the debugger's way and Emacs's way of reporting a location, the two locations don't actually have to have the same line number. When the buffer is edited, the location automatically adjusted by Emacs.
 
+<a name="elisp-struct-issues"/>
 Elisp Structure Issues
 ----------------------
-<a name="elisp-struct-issues"/>
 
 There are a few Common-Lisp structures in my code. Common Lisp allows a print hook for each structure, but Emacs Lisp doesn't support this. So I have written custom "describe" methods. Here is the one for the command buffer. [do that] Here is the one for a source buffer. [do that]
 
@@ -258,17 +258,17 @@ where `dbgr-sget` is a macro.
 
 Does `dbgr-sget` need to be a macro? Strictly speaking, I don't think so. However in contrast to `gud-def` accessing field inside a structure isn't done once over the course of loading the package, it's done over and over again. So here I think using a macro, and it is a simple one, makes sense. You may disagree though.
 
+<a name="summary"/>
 Summary
 -------
-<a name="summary"/>
 
 In sum, I've tried to show some of the small, simple functions that Emacs Lisp uses at the base level, even when in C, which I think is good practice. These functions also make my slide presentation simple.
 
 Also I've tried to show specific places where we can break out of the shackles of the environment. In this talk this was accomplished by using the *defun* macro; in my last talk it was by internal linking.  
 
+<a name="epilogue"/>
 Epilogue: Adding a new debugger
 ------------------------------
-<a name="epilogue"/>
 
 I had originally intended to show how to add a new debugger. I like the idea of having a debugger added in for this presentation. So I tried adding the stock Python debugger *pdb.* This was a pretty good choice since *pdb* deviates a little more from gdb-like things than my versions of the Python debuggers. And I'm not as familiar with it.
 
