@@ -16,7 +16,7 @@ h2. When would one use a Debugger?
 
 I find that people who learn Ruby as their first programming language do not know what a debugger is. And most of the popular books on Rails and Ruby (Pickaxe books) don't say much. 
 
-So the first part of the talk is: what a debugger is. I use two debuggers which I've worked on. 
+So the first part of the talk is: what a debugger is.
 
 h2. A Story
 
@@ -59,7 +59,7 @@ I see @posts.each@ loop to a _post_ object. So let me get @posts@:
     post = Posts.find(:first)
 ```
 
-And I see in this link_to I use that post. Can I do that? 
+And I see in this @link_to@ I use that post. Can I do that? 
 
 ```ruby
     link_to 'Show', post
@@ -79,7 +79,7 @@ That's why you might use a debugger.
 
 h1. What are the novel features of _ruby-debug_? 
 
-Some of you may already be familiar with _ruby-debug_. 
+Some of you may already be familiar with _ruby-debug_.  It is modeled after the command-line debugger _gdb_. 
 
 The command that is most often set is <code>set autoeval on</code>. With this, when you type something that doesn't look like a debugger command, it will be evaluated. 
 
@@ -230,12 +230,13 @@ The last feature I will mention is @--post-mortem@. Rather than having to insert
 This saves us from having to figure out where to stop. However if we add the debugger statement we can correct values and may be able to continue.
 
 h1. What are the features of the _trepan_ debuggers?
+**Note I probably will cover this**
 
-Ruby-debug comes in two parts. There is a gem called _ruby-debug-base_ which adds some lower-level debugger support that I think *should* be in ruby. On top of that is a front-end interface called _ruby-debug_. So anywhere _ruby-debug_ is installed _trepan8_ can also be installed without any fuss. Both _ruby-debug_ and _trepan8_ are entirely written in Ruby.
+Ruby-debug comes in two parts. There is a gem called _ruby-debug-base_ which adds some lower-level debugger support that I think *should* be in ruby. On top of that is a front-end interface called _ruby-debug_. So anywhere _ruby-debug_ or ruby-debug19_ is correctly installed, _trepan8_ can also be installed without any fuss. Both _ruby-debug_ and _trepan8_ are entirely written in Ruby.
 
 Right now, _treppanning_ only works on a patched Ruby MRI 1.9.2. I have not been successful in getting run-time changes back into Ruby MRI.
 
-The first change is the ability to see your source code in color. This is thecontrolled with _set highlight_. Changing that also changes the font for error messages and section headings.
+The first change is the ability to see your source code in color. This is controlled with _set highlight_. Changing that also changes the font for error messages and section headings.
 
 The next thing a lot of people had asked for is command completion. So when you type _se_ the get offered completions _set_ and _server_. If there are several words, they also complete. So _help se_ also completes _set_ and _server_. Often when numbers have to be an a specific range you will get a list of that range. 
 
