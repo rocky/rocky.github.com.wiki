@@ -2,7 +2,7 @@ h2. Preamble
 
 Thanks to Achmad Gozali and id-ruby for inviting me. 
 
-I don't give presentations well, so forgive me. Some of the ideas were also given in a talk at "EuRuKo 2010":http://euruko2010.org/. 
+I don't give presentations well, so please forgive me. Some of the ideas were also given in a talk at "EuRuKo 2010":http://euruko2010.org/. 
 
 The slides you see are available at:
 
@@ -16,7 +16,7 @@ h2. When would one use a Debugger?
 
 I find that people who learn Ruby as their first programming language do not know what a debugger is. And most of the popular books on Rails and Ruby (Pickaxe books) don't say much. 
 
-So the first part of the talk is: what a debugger is. I use two debuggers I've worked on. 
+So the first part of the talk is: what a debugger is. I use two debuggers which I've worked on. 
 
 h2. A Story
 
@@ -51,7 +51,7 @@ I run the URL and look at the rails log. It says that it rendered @posts/index.e
 <%= link_to 'New post', new_post_path %>
 ```
 
-Both Ruby on Rails programmers who I worked with before did not know what a debugger was until they met me.  Here is how they would solve this. They enter a rails console:
+Two Ruby on Rails programmers who I worked with before did not know what a debugger was until they met me.  Here is how they would solve this. They enter a rails console:
 
 I see @posts.each@ loop to a _post_ object. So let me get @posts@:
 
@@ -67,7 +67,7 @@ And I see in this link_to I use that post. Can I do that?
 
 No. 
 
-Now let me try by going into a debugger.  If things are set up in Ruby on Rails for Ruby 1.9.3 that is a big "if", then all I do is add @debugger@ before @link_to@:
+Now let me try by going into a debugger.  If things are set up in Ruby on Rails, and for Ruby 1.9.3 that is a big "if", then all I do is add @debugger@ before @link_to@:
 
 In contrast to a rails console, all the set-up @post = Posts.find(:first)@ has already been done. The @link_to@ method also is understood. And I can step into that too!
 
@@ -77,7 +77,7 @@ A debugger isn't all that different from going into _irb_ or _script/console_.  
 
 That's why you might use a debugger. 
 
-h1. What are novel features of _ruby-debug_? 
+h1. What are the novel features of _ruby-debug_? 
 
 Some of you may already be familiar with _ruby-debug_. 
 
@@ -104,7 +104,7 @@ Here is an example:
     (rdb:1) 
 ```
 
-A command from the debugger _gdb_ that probably not used much is @display@. You that to show you the value of an expression every time the debugger stops. I will use this below with another feature @set different@.
+A command from the debugger _gdb_ that probably not used much is @display@. You use that to show the value of an expression every time the debugger stops. I will use this below with another feature @set different@.
 
 @set different@ along with @set display@ is another popular feature. In the newer debugger, _trepanning_, both of these are set on by default. 
 
@@ -231,13 +231,13 @@ This saves us from having to figure out where to stop. However if we add the deb
 
 h1. What are the features of the _trepan_ debuggers?
 
-Ruby-debug comes in two parts. There is a gem called _ruby-debug-base_ which adds some lower-level debugger support that I think should be in ruby. On top of that is a front-end interface called _ruby-debug_. So anywhere _ruby-debug_ is installed _trepan8_ can also be installed without any fuss. Both _ruby-debug_ and _trepan8_ are entirely written in Ruby.
+Ruby-debug comes in two parts. There is a gem called _ruby-debug-base_ which adds some lower-level debugger support that I think *should* be in ruby. On top of that is a front-end interface called _ruby-debug_. So anywhere _ruby-debug_ is installed _trepan8_ can also be installed without any fuss. Both _ruby-debug_ and _trepan8_ are entirely written in Ruby.
 
 Right now, _treppanning_ only works on a patched Ruby MRI 1.9.2. I have not been successful in getting run-time changes back into Ruby MRI.
 
-The first change is the ability to see your source code in color. This controlled with _set highlight_. Changing that also changes font for error messages and section headings.
+The first change is the ability to see your source code in color. This is thecontrolled with _set highlight_. Changing that also changes the font for error messages and section headings.
 
-The next thing a lot of people had asked for is command completion. So when you type _se_ the get offered completions _set_ and _server_. If there are several words that completes ad well So _help se_ also completes _set_ and _server_. Often when numbers have to be an a specific range you will get a list of that range. 
+The next thing a lot of people had asked for is command completion. So when you type _se_ the get offered completions _set_ and _server_. If there are several words, they also complete. So _help se_ also completes _set_ and _server_. Often when numbers have to be an a specific range you will get a list of that range. 
 
 A command I use a lot is _eval_ without any arguments. That evaluates the line you are about to run so you can see what will happen. Sometimes the line isn't a full Ruby statement but has an expression in it. You just want to see the value of that expression. For example in 
 
