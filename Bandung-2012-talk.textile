@@ -1,6 +1,6 @@
 h2. Preamble
 
-Thanks to Achmad Gozali and id-ruby for inviting me and Boemi Nini Heritage in Bandung for hosting the event.
+Thanks to Achmad Gozali and id-ruby for inviting me and Boemi Nini Edupreneur Center in Bandung for hosting the event.
 
 I don't give presentations well, so please forgive me. Some of the ideas were also given in a talk at "EuRuKo 2010":http://euruko2010.org/. 
 
