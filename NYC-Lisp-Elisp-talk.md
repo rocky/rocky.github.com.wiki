@@ -43,7 +43,7 @@ process, I use.
 So first let me show the code in action as a year and a half ago. 
 
 _Show [DebConf 2010 Conference Lightening
-Talk.](https://github.com/rocky/emacs-dbgr/wiki/Debconf2010-emacs-pydbgr.ogv)_
+Talk.](https://github.com/realgud/realgud/wiki/Debconf2010-emacs-pydbgr.ogv)_
 
 Now that you have some sense of what I'm working on let me totally
 switch to the other end of my spectrum -- the development environment
@@ -139,7 +139,7 @@ I wrote
 [emacs-load-relative](http://github.com/rocky/emacs-load-relative) to
 allow me to do the kind of robust internal
 linking I want. It uses Emacs primitive `load` where I always supply a file name rather than let it search for a file using `load-path`. Let me give an example from the Emacs debugger front-end project,
-[emacs-dbgr](http://github.com/rocky/emacs-dbgr).
+[realgud](http://github.com/realgud/realgud).
 
 In its simplest form one can write: 
   
@@ -154,27 +154,27 @@ If you evaluate this inside an Emacs buffer, the file is the one
 that is associated with the buffer. You can also pass an optional
 symbol:
 
-    (load-relative "my-module" 'dbgr)
+    (load-relative "my-module" 'realud)
 
 This just says that if you don't find "my-module" around, if you can
-find the file associated with `provide 'dbgr`, use the directory that
+find the file associated with `provide 'realgud`, use the directory that
 file was in as the starting point in a relative file search.
 
 Another slight variation is `require-relative` which uses underneath
 `require` instead of `load`. And finally I give an example which uses
 the form I mostly use.
 
-Inside [`dbgr/debugger/trepan.pl/init.el`](dbgr/debugger/trepan.pl/init.el):
+Inside [`realgud/debugger/trepan.pl/init.el`](realgud/debugger/trepan.pl/init.el):
 
 ```lisp
     (require-relative-list '("../../common/regexp" 
 			    "../../common/loc" 
 			    "../../common/init") 
-			    "dbgr-")
+			    "realgud-")
 ```
 
 Note here that I give a list of relative file prefixes. (You can leave off the trailing `.el` or `.elc` if this is not important.
-So for example, I should find `dbgr/common/regexp.el` or the compiled version which ends in `.elc`. 
+So for example, I should find `realgud/common/regexp.el` or the compiled version which ends in `.elc`. 
 
 Also notice that I use _require_ rather than _load_. Were I to use _load_, loading would be much slower because the same lower-level files would be loaded again and again. For testing, forced (re)load of a file is what I want. But otherwise, if the the lower-level file has been loaded I do _not_ want to reload it.
 
@@ -208,7 +208,7 @@ However for this talk lemme stick with what I know best to show how
 testing works with [my modifications to techromancy's unit
 test](http://github.com/rocky/emacs-test-unit).
 
-I currently have [39 tests files](https://github.com/rocky/emacs-dbgr/tree/master/test) for this one project which is pretty small for my goal, given that there are about 90 Emacs Lisp files. Still I have more test files than the entire Emacs 24 project has using *elr* in its ["automated tests"](http://bzr.savannah.gnu.org/lh/emacs/emacs-24/files/head:/test/automated/).
+I currently have [39 tests files](https://github.com/realgud/realgud/tree/master/test) for this one project which is pretty small for my goal, given that there are about 90 Emacs Lisp files. Still I have more test files than the entire Emacs 24 project has using *elr* in its ["automated tests"](http://bzr.savannah.gnu.org/lh/emacs/emacs-24/files/head:/test/automated/).
 
 But now let's dive into a test. The *emacs-dbgr* project supports
 quite a a few debuggers and programming languages. In order to do
